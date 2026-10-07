@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12343B">
+<meta name="description" content="Türkiye GBP 2025 tabanlı çocukluk çağı aşı yakalama planlayıcısı; aspleni, kokleer implant ve kök hücre nakli katmanları.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Aşı Planlayıcı">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Aşı Yakalama Planlayıcı – Türkiye GBP + özel durumlar</title>
+<style>
+:root{
+  --ink:#12343B; --ink-2:#3C5A60; --muted:#6B8187;
+  --paper:#F6F9F9; --card:#FFFFFF; --line:#D3E2DF; --mint:#E4F1EE;
+  --gbp:#2449A8; --gbp-bg:#E8EDFA;
+  --risk:#7A3E9D; --risk-bg:#F2E9F7;
+  --aap:#1F6F78; --aap-bg:#E2F1F2;
+  --hsct:#9A4A12; --hsct-bg:#FBEEE4;
+  --ok:#1E7B4F; --ok-bg:#E3F3EA;
+  --bad:#B3261E; --bad-bg:#FBE9E7;
+  --extra:#8A5A00; --extra-bg:#FBF2DD;
+  --ign:#5F6B6E; --ign-bg:#EEF1F1;
+  --r:10px;
+  font-family:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:var(--paper);
+}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.5;font-size:15px}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:1.55rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.1rem;font-weight:650}
+h3{font-size:.95rem;font-weight:650}
+.wrap{max-width:1360px;margin:0 auto;padding:20px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+header.top p{margin:4px 0 0;color:var(--ink-2);max-width:70ch;font-size:.92rem}
+.disc{font-size:.8rem;color:var(--muted);max-width:52ch}
+.grid{display:grid;grid-template-columns:minmax(330px,430px) 1fr;gap:22px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.grid>*{min-width:0}
+@media (max-width:560px){.wrap{padding:14px 12px 40px}.visit{grid-template-columns:84px 1fr}.stamp .dm{font-size:1.25rem}.vbody{padding:10px 10px 12px}.patient .age{font-size:1.25rem}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 18px;margin-bottom:16px}
+.panel>h2{margin-bottom:10px}
+.form{position:sticky;top:12px}
+@media (max-width:980px){.form{position:static}}
+label{display:block;font-size:.84rem;font-weight:600;color:var(--ink-2);margin:10px 0 4px}
+input[type=date],input[type=text],select{width:100%;padding:8px 10px;border:1px solid #B9CFCB;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row>*{flex:1}
+.row>.fit{flex:0 0 auto}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:8px 12px;font-weight:600}
+button.ghost{background:#fff;color:var(--ink)}
+button.small{padding:4px 9px;font-size:.82rem}
+button.x{background:none;border:none;color:var(--muted);font-size:1.1rem;padding:2px 6px;line-height:1}
+button.x:hover{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hint{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+.doses{list-style:none;margin:12px 0 0;padding:0;max-height:330px;overflow:auto;border-top:1px solid var(--line)}
+.doses li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:.88rem}
+.doses li .d{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}
+.doses .empty{color:var(--muted);font-style:italic;border:none}
+details.layer{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin-top:10px;background:#FBFDFC}
+details.layer[open]{border-color:var(--risk);background:#FDFBFE}
+details.layer summary{list-style:none;cursor:pointer;padding:10px 0;font-weight:600;display:flex;gap:8px;align-items:center}
+details.layer summary::-webkit-details-marker{display:none}
+details.layer summary input{width:18px;height:18px;accent-color:var(--risk)}
+details.layer .body{padding:0 0 12px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:500;color:var(--ink);font-size:.88rem;margin:8px 0}
+.check input{margin-top:3px;width:16px;height:16px;accent-color:var(--ink)}
+.seg{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;margin:6px 0}
+.seg label{display:flex;gap:6px;align-items:center;margin:0;font-weight:500;color:var(--ink)}
+
+/* results */
+.patient{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;background:var(--ink);color:#fff;border-radius:var(--r);padding:14px 18px;margin-bottom:16px}
+.patient .age{font-size:1.45rem;font-weight:700;font-variant-numeric:tabular-nums}
+.patient .meta{font-size:.88rem;opacity:.85}
+.tags{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tag{font-size:.76rem;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.warn{background:var(--bad-bg);border:1px solid #EBC1BC;color:#7A1A14;border-radius:var(--r);padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+.warn ul{margin:6px 0 0;padding-left:18px}
+.err{background:var(--extra-bg);border:1px solid #E8D29E;border-radius:var(--r);padding:14px;color:#5E3E00}
+
+/* ledger */
+.ledger{list-style:none;margin:0;padding:0}
+.visit{display:grid;grid-template-columns:118px 1fr;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:10px;overflow:hidden}
+.stamp{background:var(--mint);border-right:2px dashed #9CC2BA;padding:12px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.stamp .dm{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.stamp .yr{font-size:.85rem;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.stamp .ag{font-size:.78rem;color:var(--ink-2);margin-top:6px;line-height:1.25}
+.stamp.now{background:var(--ink);color:#fff;border-right-color:#5B8B90}
+.stamp.now .yr,.stamp.now .ag{color:#D5E7E4}
+.vbody{padding:10px 14px 12px}
+.doselist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dose{display:flex;gap:10px;align-items:flex-start}
+.cap{flex:0 0 auto;width:12px;height:12px;border-radius:3px;margin-top:5px;background:var(--gbp)}
+.cap.risk{background:var(--risk)} .cap.aap{background:var(--aap)} .cap.hsct{background:var(--hsct)}
+.dose .t{font-weight:600}
+.dose .n{display:block;font-size:.8rem;color:var(--ink-2)}
+.prod{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
+.prod b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--ink-2);margin:4px 0 12px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend .cap{margin:0}
+
+.status{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.st{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.st .h{font-weight:650;font-size:.88rem}
+.st .s{font-size:.78rem;font-weight:700;margin-top:2px}
+.st .x{font-size:.78rem;color:var(--ink-2)}
+.st.tamam .s{color:var(--ok)} .st.eksik .s{color:var(--gbp)} .st.gerekmez .s{color:var(--muted)} .st.kontrendike .s{color:var(--bad)}
+.st.eksik{border-left:4px solid var(--gbp)} .st.tamam{border-left:4px solid var(--ok)} .st.kontrendike{border-left:4px solid var(--bad)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tblwrap{overflow-x:auto}
+.tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{font-size:.78rem;color:var(--ink-2);font-weight:650;background:#F2F7F6}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.pill.valid{background:var(--ok-bg);color:var(--ok)}
+.pill.invalid{background:var(--bad-bg);color:var(--bad)}
+.pill.extra{background:var(--extra-bg);color:var(--extra)}
+.pill.ignored{background:var(--ign-bg);color:var(--ign)}
+.notes{margin:0;padding-left:18px;font-size:.88rem}
+.notes li{margin-bottom:5px}
+.src{font-size:.8rem;color:var(--ink-2)}
+.src li{margin-bottom:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.empty-plan{padding:18px;border:1px dashed #9CC2BA;border-radius:var(--r);background:#fff;color:var(--ink-2)}
+
+@media print{
+  body{background:#fff;font-size:12px}
+  .form,.actions,header.top .disc button{display:none!important}
+  .grid{grid-template-columns:1fr}
+  .visit{break-inside:avoid}
+  .patient{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+  .patient .tag{border-color:var(--ink)}
+  .stamp.now{background:var(--mint);color:var(--ink)}
+}
+.ver{font-size:.78rem;color:var(--muted);margin-top:6px}
+.install{display:none;margin-top:8px}
+.install.show{display:inline-block}
+.ioshint{display:none;font-size:.8rem;color:var(--ink-2);margin-top:6px;max-width:52ch}
+.ioshint.show{display:block}
+.updbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;display:none;gap:12px;align-items:center;flex-wrap:wrap;background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 24px rgba(18,52,59,.35);max-width:calc(100% - 24px);font-size:.9rem}
+.updbar.show{display:flex}
+.updbar button{background:#fff;color:var(--ink);border-color:#fff}
+.offline-tag{display:none;font-size:.74rem;font-weight:700;color:var(--extra);background:var(--extra-bg);border-radius:99px;padding:1px 8px;margin-left:6px}
+.offline-tag.show{display:inline-block}
+.printver{font-size:.78rem;color:var(--muted);margin-top:10px}
+@media print{.updbar,.install,.ioshint{display:none!important}}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Aşı Yakalama Planlayıcı</h1>
+      <p>Türkiye Ulusal Çocukluk Dönemi Aşılama Takvimi (2025) temel alınır. Geçmiş dozlar ACIP minimum yaş ve aralık kurallarına göre doğrulanır; aspleni, kokleer implant ve kök hücre nakli için ek katmanlar uygulanır.</p>
+    </div>
+    <div>
+      <p class="disc">Klinik karar destek aracıdır; hekim değerlendirmesinin yerini almaz. Ürün ruhsat yaşları ve güncel Bakanlık genelgeleri uygulamadan önce doğrulanmalıdır.</p>
+      <p class="ver" id="verLine"></p>
+      <button type="button" class="ghost small install" id="installBtn">Bu cihaza yükle</button>
+      <p class="ioshint" id="iosHint">iPhone/iPad'e yüklemek için Safari'de Paylaş simgesine, ardından "Ana Ekrana Ekle"ye dokunun.</p>
+    </div>
+  </header>
+  <div class="updbar" id="updBar" role="status"><span>Yeni sürüm hazır. Yenilemek ekrandaki kaydedilmemiş hasta bilgisini siler.</span><button type="button" id="updBtn" class="small">Şimdi yenile</button></div>
+
+  <div class="grid">
+    <!-- ============ FORM ============ -->
+    <div class="form">
+      <section class="panel" aria-labelledby="h-child">
+        <h2 id="h-child">Çocuk</h2>
+        <label for="pname">Ad veya protokol no (isteğe bağlı)</label>
+        <input id="pname" type="text" autocomplete="off">
+        <div class="row">
+          <div><label for="birth">Doğum tarihi</label><input id="birth" type="date"></div>
+          <div><label for="today">Değerlendirme tarihi</label><input id="today" type="date"></div>
+        </div>
+        <label for="hbsag">Annenin HBsAg durumu</label>
+        <select id="hbsag">
+          <option value="unk">Bilinmiyor / belirtilmedi</option>
+          <option value="neg">Negatif</option>
+          <option value="pos">Pozitif</option>
+        </select>
+      </section>
+
+      <section class="panel" aria-labelledby="h-hist">
+        <h2 id="h-hist">Yapılmış aşılar</h2>
+        <div class="row">
+          <div><label for="prod">Aşı / ürün</label><select id="prod"></select></div>
+        </div>
+        <div class="row">
+          <div><label for="pdate">Uygulama tarihi</label><input id="pdate" type="date"></div>
+          <div class="fit"><button id="addDose" type="button">Dozu ekle</button></div>
+        </div>
+        <div class="btns">
+          <button class="ghost small" id="fillRoutine" type="button">Bugüne kadar takvime uygun doldur</button>
+          <button class="ghost small" id="clearDoses" type="button">Listeyi temizle</button>
+        </div>
+        <p class="hint">Hiç aşısı yoksa listeyi boş bırakın. "Takvime uygun doldur" dönemine göre beşli/altılı karmayı seçer; eksik dozları sonra listeden silin.</p>
+        <ul class="doses" id="doseList"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="h-risk">
+        <h2 id="h-risk">Özel durum katmanları</h2>
+
+        <details class="layer" id="L-asp">
+          <summary><input type="checkbox" id="asp-on" aria-label="Aspleni katmanını aç"> Aspleni / splenektomi</summary>
+          <div class="body">
+            <div class="seg" role="radiogroup" aria-label="Aspleni durumu">
+              <label><input type="radio" name="asp-mode" value="current" checked> Mevcut (anatomik/fonksiyonel, orak hücre dahil)</label>
+              <label><input type="radio" name="asp-mode" value="planned"> Planlanan splenektomi</label>
+            </div>
+            <label for="asp-date">Planlanan ameliyat tarihi</label>
+            <input id="asp-date" type="date">
+            <p class="hint">Planlanan ameliyatta pnömokok, meningokok ve Hib dozları hızlandırılır; ameliyattan 14 gün öncesine yetişmeyen dozlar ameliyattan ≥14 gün sonraya alınır.</p>
+          </div>
+        </details>
+
+        <details class="layer" id="L-comp">
+          <summary><input type="checkbox" id="comp-on" aria-label="Kompleman katmanını aç"> Kompleman eksikliği / kompleman inhibitörü</summary>
+          <div class="body"><p class="hint">Yalnızca meningokok (ACWY ve B) önerilerini ekler.</p></div>
+        </details>
+
+        <details class="layer" id="L-coch">
+          <summary><input type="checkbox" id="coch-on" aria-label="Kokleer implant katmanını aç"> Kokleer implant</summary>
+          <div class="body">
+            <div class="seg" role="radiogroup" aria-label="Kokleer implant durumu">
+              <label><input type="radio" name="coch-mode" value="current" checked> İmplant mevcut</label>
+              <label><input type="radio" name="coch-mode" value="planned"> İmplant planlanıyor</label>
+            </div>
+            <label for="coch-date">Planlanan ameliyat tarihi</label>
+            <input id="coch-date" type="date">
+          </div>
+        </details>
+
+        <details class="layer" id="L-hsct">
+          <summary><input type="checkbox" id="hsct-on" aria-label="Kök hücre nakli katmanını aç"> Hematopoetik kök hücre nakli</summary>
+          <div class="body">
+            <label for="hsct-date">Nakil tarihi</label>
+            <input id="hsct-date" type="date">
+            <label class="check"><input type="checkbox" id="hsct-cg"> Aktif kronik GVHD var</label>
+            <label class="check"><input type="checkbox" id="hsct-is"> İmmünsüpresif tedavi sürüyor</label>
+            <label for="hsct-isend">İmmünsüpresif tedavinin bitiş tarihi</label>
+            <input id="hsct-isend" type="date">
+            <label for="hsct-ivig">Son IVIG tarihi</label>
+            <input id="hsct-ivig" type="date">
+            <p class="hint">Nakil öncesi dozlar sayılmaz. Canlı aşılar için 2-1-8 kuralı uygulanır (nakilden 24 ay, tedavi bitiminden 12 ay, son IVIG'den 8 ay).</p>
+          </div>
+        </details>
+
+        <details class="layer" id="L-blood">
+          <summary><input type="checkbox" id="blood-on" aria-label="Kan ürünü katmanını aç"> Yakın zamanda kan ürünü / immünglobulin</summary>
+          <div class="body">
+            <label for="blood-type">Ürün ve doz</label>
+            <select id="blood-type"></select>
+            <label for="blood-date">Uygulama tarihi</label>
+            <input id="blood-date" type="date">
+            <p class="hint">KKK ve suçiçeği için bekleme süresi CDC Tablo 3-6'ya göre hesaplanır.</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel" aria-labelledby="h-opt">
+        <h2 id="h-opt">Seçenekler</h2>
+        <label class="check"><input type="checkbox" id="opt-aap"> Program dışı AAP/ACIP önerilerini de planla (rotavirüs, influenza, suçiçeği 2. doz, ergen MenACWY, HPV)</label>
+        <label class="check"><input type="checkbox" id="opt-pcv20"> Risk grubunda PCV20 kullanılacak (yoksa PCV13/15 + PPSV23)</label>
+        <label class="check"><input type="checkbox" id="opt-house"> Evde immün yetmezlikli birey var (OPA yerine İPA)</label>
+        <label for="opt-rota">Rotavirüs ürünü (yeni başlanacaksa)</label>
+        <select id="opt-rota"><option value="rv1">RV1 – 2 doz</option><option value="rv5">RV5 – 3 doz</option></select>
+      </section>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <main id="out" aria-live="polite"></main>
+  </div>
+</div>
+
+<script>
+const APP_VERSION='1.0.0';
+const RULES_DATE='07.10.2026';
+const RULES_BASIS='Türkiye GBP 2025 (altılı karma 14.04.2025; 9–11 ay ek doz KKK 18.08.2025), CDC/ACIP genel kurallar, IDSA 2013';
+// ===== ENGINE START =====
+const DAYMS = 86400000;
+function pd(s){ if(!s||typeof s!=='string') return null; const p=s.split('-').map(Number); if(p.length!==3||p.some(isNaN)) return null; return new Date(p[0],p[1]-1,p[2],12); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function fmt(d){ return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear(); }
+function addDays(d,n){ const r=new Date(d.getTime()); r.setDate(r.getDate()+n); return r; }
+function addMonths(d,n){ const r=new Date(d.getFullYear(), d.getMonth()+n, 1, 12); const last=new Date(r.getFullYear(), r.getMonth()+1, 0).getDate(); r.setDate(Math.min(d.getDate(), last)); return r; }
+function add(d,s){ if(!d) return null; let r=d; if(s.y) r=addMonths(r,12*s.y); if(s.m) r=addMonths(r,s.m); if(s.w) r=addDays(r,7*s.w); if(s.d) r=addDays(r,s.d); return r; }
+function dd(a,b){ return Math.round((b.getTime()-a.getTime())/DAYMS); }
+function maxD(){ const v=[].slice.call(arguments).filter(Boolean); return v.length? new Date(Math.max.apply(null,v.map(x=>x.getTime()))) : null; }
+function geG(date,thr){ return dd(thr,date) >= -4; }   // 4 gün toleranslı ≥
+function spanTxt(s){ if(s.y) return s.y+' yaş'; if(s.m) return s.m+' ay'; if(s.w) return s.w+' hafta'; return (s.d||0)+' gün'; }
+function ageParts(b,d){ let m=(d.getFullYear()-b.getFullYear())*12+(d.getMonth()-b.getMonth()); if(d.getDate()<b.getDate()) m--; if(m<0) m=0; const anc=addMonths(b,m); return {y:Math.floor(m/12), m:m%12, d:Math.max(0,dd(anc,d)), tm:m, days:dd(b,d)}; }
+function ageLabel(b,d){ const p=ageParts(b,d); if(p.days<0) return 'doğum öncesi'; if(p.tm<2){ const w=Math.floor(p.days/7), r=p.days%7; return (w? w+' hafta ':'')+(r||!w? r+' gün':'').trim(); } if(p.y===0) return p.m+' ay'+(p.d? ' '+p.d+' gün':''); return p.y+' yaş'+(p.m? ' '+p.m+' ay':''); }
+
+const PRODUCTS = {
+  hepb:{name:'Hep B (tekli)', ag:['HEPB']},
+  hexa:{name:'Altılı karma (DaBT-İPA-Hib-HepB)', ag:['DTAP','IPV','HIB','HEPB'], minAge:{w:6}},
+  penta:{name:'Beşli karma (DaBT-İPA-Hib)', ag:['DTAP','IPV','HIB'], minAge:{w:6}},
+  tetra:{name:'Dörtlü karma (DaBT-İPA)', ag:['DTAP','IPV'], minAge:{w:6}},
+  dtap:{name:'DaBT / DT (tekli)', ag:['DTAP'], minAge:{w:6}},
+  td:{name:'Td', ag:['DTAP']},
+  tdap:{name:'Tdap', ag:['DTAP']},
+  hib:{name:'Hib (tekli)', ag:['HIB']},
+  ipv:{name:'İPA (tekli)', ag:['IPV']},
+  opv:{name:'OPA (oral polio)', ag:['OPV']},
+  bcg:{name:'BCG', ag:['BCG']},
+  pcv:{name:'KPA (PCV13/PCV15)', ag:['PCV'], sub:'pcv13'},
+  pcv20:{name:'PCV20', ag:['PCV'], sub:'pcv20'},
+  ppsv:{name:'PPSV23', ag:['PPSV']},
+  mmr:{name:'KKK', ag:['MMR']},
+  mmrv:{name:'KKK-V (MMRV)', ag:['MMR','VAR']},
+  vari:{name:'Suçiçeği', ag:['VAR']},
+  hepa:{name:'Hep A', ag:['HEPA']},
+  rv1:{name:'Rotavirüs (RV1)', ag:['ROTA'], sub:'rv1'},
+  rv5:{name:'Rotavirüs (RV5)', ag:['ROTA'], sub:'rv5'},
+  menacwy:{name:'MenACWY (konjuge)', ag:['MENACWY']},
+  menb:{name:'MenB (4CMenB)', ag:['MENB']},
+  hpv:{name:'HPV', ag:['HPV']},
+  flu:{name:'İnfluenza (inaktif)', ag:['FLU']}
+};
+const PROD_ORDER=['hepb','hexa','penta','tetra','dtap','td','tdap','hib','ipv','opv','bcg','pcv','pcv20','ppsv','mmr','mmrv','vari','hepa','rv1','rv5','menacwy','menb','hpv','flu'];
+const AGN={HEPB:'Hepatit B',BCG:'BCG',DTAP:'Difteri-tetanoz-boğmaca',IPV:'İPA (polio)',OPV:'OPA (polio)',HIB:'Hib',PCV:'Konjuge pnömokok',PPSV:'PPSV23',MMR:'KKK',VAR:'Suçiçeği',HEPA:'Hepatit A',ROTA:'Rotavirüs',MENACWY:'MenACWY',MENB:'MenB',HPV:'HPV',FLU:'İnfluenza'};
+const AG_ORDER=['HEPB','BCG','DTAP','IPV','OPV','HIB','PCV','PPSV','MMR','VAR','HEPA','ROTA','MENACWY','MENB','HPV','FLU'];
+const BLOOD={
+  rbcw:{t:'Yıkanmış eritrosit (10 mL/kg)',m:0}, rbc:{t:'Eritrosit, adenin-salin (10 mL/kg)',m:3}, prbc:{t:'Paketlenmiş eritrosit, Hct %65 (10 mL/kg)',m:6},
+  wb:{t:'Tam kan (10 mL/kg)',m:6}, plt:{t:'Plazma / trombosit (10 mL/kg)',m:7}, hbig:{t:'HBIG',m:3}, tig:{t:'Tetanoz IG',m:3}, rig:{t:'Kuduz IG',m:4},
+  vzig:{t:'VZIG',m:5}, imig:{t:'IM immünglobulin (Hep A / kızamık profilaksisi)',m:6}, ivig400:{t:'IVIG 300–400 mg/kg',m:8}, ivig1g:{t:'IVIG 1 g/kg (İTP)',m:10},
+  ivig2g:{t:'IVIG 2 g/kg (Kawasaki)',m:11}, mab:{t:'RSV monoklonal antikoru (palivizumab, nirsevimab)',m:0}
+};
+const HEXA_START='2025-04-14';
+
+function computePlan(input){
+  const out={hist:[],plan:[],warn:[],notes:[],status:{},error:null};
+  const b=pd(input.birth), today=pd(input.today);
+  if(!b||!today){ out.error='Doğum tarihi ve değerlendirme tarihi girilmelidir.'; return out; }
+  if(b>today){ out.error='Doğum tarihi değerlendirme tarihinden sonra olamaz.'; return out; }
+  const A=s=>add(b,s);
+  const R=input.risk||{}, O=input.opts||{};
+  out.age=ageLabel(b,today);
+
+  const asp = !!(R.asplenia&&R.asplenia.on);
+  const aspS = asp && R.asplenia.mode==='planned' ? pd(R.asplenia.date) : null;
+  const comp = !!R.complement;
+  const coch = !!(R.cochlear&&R.cochlear.on);
+  const cochS = coch && R.cochlear.mode==='planned' ? pd(R.cochlear.date) : null;
+  let hs=null;
+  if(R.hsct&&R.hsct.on){
+    const T=pd(R.hsct.date);
+    if(!T) out.warn.push('Kök hücre nakli katmanı açık ama nakil tarihi girilmedi; katman uygulanmadı.');
+    else if(T>today) out.warn.push('Nakil tarihi değerlendirme tarihinden sonra; nakil sonrası şema nakil tarihine göre hesaplandı. Nakil öncesi aşılama için merkez protokolüne bakınız.');
+    if(T){ hs={T, cg:!!R.hsct.cgvhd, ongoing:!!R.hsct.ongoingIS, isEnd:pd(R.hsct.isEnd), ivig:pd(R.hsct.lastIVIG)}; if(hs.T<b){ out.warn.push('Nakil tarihi doğumdan önce görünüyor.'); hs=null; } }
+  }
+  let blood=null;
+  if(R.blood&&R.blood.on){ const t=BLOOD[R.blood.type], d=pd(R.blood.date); if(t&&d) blood={t:t.t, m:t.m, date:d}; else out.warn.push('Kan ürünü katmanı açık ama ürün veya tarih eksik.'); }
+  if(asp&&R.asplenia.mode==='planned'&&!aspS) out.warn.push('Planlanan splenektomi seçildi ama ameliyat tarihi girilmedi.');
+  if(coch&&R.cochlear.mode==='planned'&&!cochS) out.warn.push('Planlanan kokleer implant seçildi ama ameliyat tarihi girilmedi.');
+  const meningRisk = asp||comp, pneumoRisk = asp||coch||!!hs;
+
+  // ---- ameliyat pencereleri
+  const windows=[];
+  if(aspS){ windows.push({S:aspS, ags:['PCV','PPSV','MENACWY','MENB','HIB'], label:'Splenektomi'}); if(dd(today,aspS)<14) out.warn.push('Splenektomiye 14 günden az kaldı: dozlar mümkünse bugün yapılmalı, değilse ameliyattan ≥14 gün sonra (ACIP).'); }
+  if(cochS){ windows.push({S:cochS, ags:['PCV','PPSV','HIB'], label:'Kokleer implant'}); if(dd(today,cochS)<14) out.warn.push('İmplant ameliyatına 14 günden az kaldı: pnömokok aşıları ameliyattan ≥2 hafta önce tamamlanamayacak.'); }
+  const accelFor = ag => windows.some(w=>w.ags.includes(ag) && today<w.S);
+
+  function sched(e,r,ag,opt){
+    opt=opt||{}; let d=maxD(e,today), note='';
+    if(r&&!opt.accel){ const rd=A(r); if(rd>d) d=rd; }
+    if(opt.min) d=maxD(d,opt.min);
+    windows.forEach(w=>{ if(w.ags.includes(ag)){ const lo=add(w.S,{d:-14}), hi=add(w.S,{d:14}); if(d>lo&&d<hi){ d=hi; note=w.label+' öncesi 14 güne yetişmediği için ameliyattan ≥14 gün sonraya planlandı'; } } });
+    return {d, note};
+  }
+  function push(ag,d,label,src,note){ out.plan.push({ag, date:d, label, src, note:note||''}); }
+  function hist(ag,x,st,note){ out.hist.push({ag, date:x.date, age:ageLabel(b,x.date), prod:x.pname, status:st, note:note||''}); }
+  function setStatus(ag,st,txt){ out.status[ag]={st,txt:txt||''}; }
+
+  // ---- doz listesini genişlet
+  const all=[];
+  (input.doses||[]).forEach(x=>{
+    const P=PRODUCTS[x.product], d=pd(x.date); if(!P||!d) return;
+    if(d<b){ out.warn.push(P.name+' ('+fmt(d)+') doğumdan önce görünüyor; değerlendirmeye alınmadı.'); return; }
+    if(d>today){ out.warn.push(P.name+' ('+fmt(d)+') değerlendirme tarihinden sonra; geçmiş dozlara alınmadı.'); return; }
+    const comboEarly = !!(P.minAge && !geG(d,A(P.minAge)));
+    P.ag.forEach(ag=>all.push({ag, date:d, prod:x.product, pname:P.name, sub:P.sub, comboEarly}));
+  });
+  all.sort((a,c)=>a.date-c.date);
+  function use(ag){
+    const l=all.filter(x=>x.ag===ag);
+    if(!hs) return l;
+    return l.filter(x=>{ if(x.date<hs.T){ hist(ag,x,'ignored','Nakil öncesi doz – nakil sonrası sayılmaz'); return false; } return true; });
+  }
+  const hsMin = m => hs ? add(hs.T,{m}) : null;
+
+  // ================= HEPATİT B =================
+  function valHepB(list){
+    const ser=[];
+    list.forEach(x=>{
+      if(x.comboEarly){ hist('HEPB',x,'invalid','Kombine aşı 6 haftalıktan önce yapılmış'); return; }
+      const n=ser.length;
+      if(n===0){ ser.push(x); hist('HEPB',x,'valid','1. doz'); return; }
+      if(n===1){ if(geG(x.date,add(ser[0].date,{w:4}))&&geG(x.date,A({w:4}))){ ser.push(x); hist('HEPB',x,'valid','2. doz'); } else hist('HEPB',x,'extra','1. dozdan 4 hafta dolmadan; seriye sayılmadı'); return; }
+      if(n===2){
+        const c1=geG(x.date,add(ser[1].date,{w:8})), c2=geG(x.date,add(ser[0].date,{w:16})), c3=geG(x.date,A({w:24}));
+        if(c1&&c2&&c3){ ser.push(x); hist('HEPB',x,'valid','3. doz – seri tamam'); return; }
+        const w=[]; if(!c3) w.push('24 haftalıktan önce'); if(!c1) w.push('2. dozdan 8 hafta dolmadan'); if(!c2) w.push('1. dozdan 16 hafta dolmadan');
+        hist('HEPB',x,'extra','Son doz koşulu sağlanmadı ('+w.join(', ')+'); ek doz sayıldı, seri sonraki uygun dozla tamamlanır'); return;
+      }
+      hist('HEPB',x,'extra','Seri tamamlandıktan sonra (kombine aşıyla ek doz, zararsız)');
+    });
+    return ser;
+  }
+  function planHepB(ser,start,src){
+    const s=ser.map(x=>x.date); let g=0;
+    while(s.length<3&&g++<5){
+      let e,r;
+      if(s.length===0){ e=b; r={d:0}; } else if(s.length===1){ e=maxD(add(s[0],{w:4}),A({w:4})); r={m:2}; } else { e=maxD(add(s[1],{w:8}),add(s[0],{w:16}),A({w:24})); r={m:6}; }
+      const S=sched(e, start?null:r, 'HEPB', {min:start});
+      push('HEPB',S.d,'Hep B '+(s.length+1)+'. doz'+(s.length===2?' (son doz: ≥24 hafta, 2. dozdan ≥8, 1. dozdan ≥16 hafta)':''),src,S.note);
+      s.push(S.d);
+    }
+    if(!s.length) return;
+    setStatus('HEPB', ser.length>=3?'tamam':'eksik', ser.length>=3?'3 geçerli doz':ser.length+' geçerli doz');
+  }
+
+  // ================= DaBT / Td =================
+  function dtapDone(s,at){ const n=s.length; if(!n) return false; if(n>=5) return true; if(n>=4&&geG(s[3].date,A({y:4}))) return true; if(at>=A({y:7})){ const need=s[0].date<A({m:12})?4:3; return n>=need; } return false; }
+  function valDTaP(list){
+    const ser=[]; let lastAny=null, booster=false, lastTet=null; const seven=A({y:7}), ten=A({y:10});
+    list.forEach(x=>{
+      lastTet=x.date;
+      if(x.comboEarly){ hist('DTAP',x,'invalid','Kombine aşı 6 haftalıktan önce yapılmış'); lastAny=x.date; return; }
+      if(dtapDone(ser,x.date)){
+        if(geG(x.date,ten)){ hist('DTAP',x,'valid','Ergen/erişkin rapeli'); booster=true; }
+        else hist('DTAP',x,'extra','Seri tamamken ek doz (sık tetanoz toksoidi lokal reaksiyonu artırabilir)');
+        return;
+      }
+      const n=ser.length; let ok=true, why='', note=(n+1)+'. doz';
+      if(x.date<seven){
+        const k=Math.min(n,4), minAge=[{w:6},{w:10},{w:14},{m:12},{y:4}][k], minInt=[null,{w:4},{w:4},{m:4},{m:6}][k];
+        if(!geG(x.date,A(minAge))){ ok=false; why='Bu doz için minimum yaştan ('+spanTxt(minAge)+') önce'; }
+        else if(n>0&&!geG(x.date,add(ser[n-1].date,minInt))){ ok=false; why='Önceki geçerli dozdan '+spanTxt(minInt)+' dolmadan'; }
+        else if(n>0&&lastAny&&lastAny>ser[n-1].date&&!geG(x.date,add(lastAny,minInt))){ ok=false; why='Geçersiz dozdan sonra minimum aralık beklenmemiş'; }
+        if(ok&&n===3&&!geG(x.date,add(ser[2].date,{m:6}))) note+=' (≥12 ay ve 3. dozdan ≥4 ay: geriye dönük geçerli)';
+      } else {
+        if(n>0){ const f12=ser[0].date<A({m:12}); const mi=n===1?{w:4}:n===2?(f12?{w:4}:{m:6}):{m:6};
+          if(!geG(x.date,add(ser[n-1].date,mi))){ ok=false; why='Önceki geçerli dozdan '+spanTxt(mi)+' dolmadan'; } }
+        note+=' (≥7 yaş yakalama)'; if(ok&&geG(x.date,ten)) booster=true;
+      }
+      if(ok){ ser.push(x); hist('DTAP',x,'valid',note); } else { hist('DTAP',x,'invalid',why); lastAny=x.date; }
+    });
+    return {ser,booster,lastTet};
+  }
+  function planDTaP(v){
+    const s=v.ser.map(x=>({date:x.date})); let g=0, firstCatch=true, booster=v.booster, planned=0;
+    while(g++<8){
+      const n=s.length; let e,r;
+      if(n===0){e=A({w:6});r={m:2};} else if(n===1){e=add(s[0].date,{w:4});r={m:4};} else if(n===2){e=add(s[1].date,{w:4});r={m:6};}
+      else if(n===3){e=maxD(add(s[2].date,{m:6}),A({m:12}));r={m:18};} else {e=maxD(add(s[3].date,{m:6}),A({y:4}));r={m:48};}
+      let S=sched(e,r,'DTAP');
+      if(dtapDone(s,S.d)) break;
+      if(S.d<A({y:7})){ push('DTAP',S.d,'DaBT '+(n+1)+'. doz','gbp',S.note); s.push({date:S.d}); planned++; continue; }
+      const f12=n>0&&s[0].date<A({m:12});
+      e = n===0?today : n===1?add(s[0].date,{w:4}) : n===2?add(s[1].date,f12?{w:4}:{m:6}) : add(s[n-1].date,{m:6});
+      S=sched(e,null,'DTAP');
+      if(dtapDone(s,S.d)) break;
+      push('DTAP',S.d,(firstCatch?'Tdap':'Td (veya Tdap)')+' – '+(n+1)+'. doz (≥7 yaş yakalama)','gbp',S.note); firstCatch=false;
+      s.push({date:S.d}); planned++; if(S.d>=A({y:10})) booster=true;
+    }
+    if(!booster){
+      const last=s.length?s[s.length-1].date:null;
+      const S=sched(last?add(last,{w:4}):today,{y:13},'DTAP');
+      push('DTAP',S.d,'Td – 13 yaş rapeli','gbp',S.note);
+    } else if(v.lastTet||s.length){
+      const last=s.length? maxD(s[s.length-1].date, v.lastTet) : v.lastTet;
+      out.notes.push('Tetanoz-difteri: sonraki Td rapeli yaklaşık '+fmt(add(last,{y:10}))+' (10 yılda bir; tetanoza yatkın yarada son dozdan ≥5 yıl geçmişse).');
+    }
+    setStatus('DTAP', planned? 'eksik':'tamam', planned? v.ser.length+' geçerli doz' : 'Seri tamam'+(booster?'':' (13 yaş rapeli bekleniyor)'));
+  }
+
+  // ================= İPA =================
+  function ipvDone(s){ const n=s.length; if(n<3) return false; const l=s[n-1].date, p=s[n-2].date; return geG(l,A({y:4}))&&geG(l,add(p,{m:6})); }
+  function valIPV(list){
+    const ser=[]; let lastAny=null;
+    list.forEach(x=>{
+      if(x.comboEarly){ hist('IPV',x,'invalid','Kombine aşı 6 haftalıktan önce yapılmış'); lastAny=x.date; return; }
+      if(ipvDone(ser)){ hist('IPV',x,'extra','Seri tamamlandıktan sonra (kombine aşıyla ek doz, zararsız)'); return; }
+      const n=ser.length, minAge=[{w:6},{w:10},{w:14}][Math.min(n,2)];
+      if(!geG(x.date,A(minAge))){ hist('IPV',x,'invalid','Minimum yaştan ('+spanTxt(minAge)+') önce'); lastAny=x.date; return; }
+      if(n>0&&!geG(x.date,add(ser[n-1].date,{w:4}))){ hist('IPV',x,'invalid','Önceki dozdan 4 hafta dolmadan'); lastAny=x.date; return; }
+      if(n>0&&lastAny&&lastAny>ser[n-1].date&&!geG(x.date,add(lastAny,{w:4}))){ hist('IPV',x,'invalid','Geçersiz dozdan sonra 4 hafta beklenmemiş'); lastAny=x.date; return; }
+      ser.push(x);
+      let note=(n+1)+'. doz';
+      if(ipvDone(ser)) note+=' – seri tamam (son doz ≥4 yaş, öncekinden ≥6 ay)';
+      else if(n>=2&&x.date<A({y:4})) note+=' (4 yaş öncesi: son doz yerine geçmez)';
+      hist('IPV',x,'valid',note);
+    });
+    return ser;
+  }
+  function planIPV(ser){
+    const s=ser.map(x=>({date:x.date})); let g=0, planned=0;
+    if(today>=A({y:18})&&!ipvDone(s)){ setStatus('IPV','gerekmez','≥18 yaş: rutin önerilmez'); return; }
+    while(!ipvDone(s)&&g++<6){
+      const n=s.length; let e,r;
+      if(n===0){e=A({w:6});r={m:2};} else if(n===1){e=add(s[0].date,{w:4});r={m:4};}
+      else if(n===2){ const c=sched(add(s[1].date,{w:4}),{m:6},'IPV').d; if(c<A({y:4})){e=add(s[1].date,{w:4});r={m:6};} else {e=maxD(add(s[1].date,{m:6}),A({y:4}));r={m:48};} }
+      else {e=maxD(add(s[n-1].date,{m:6}),A({y:4}));r={m:48};}
+      const S=sched(e,r,'IPV'); const fin=ipvDone(s.concat([{date:S.d}]));
+      push('IPV',S.d,'İPA '+(n+1)+'. doz'+(fin?' (son doz)':''),'gbp',S.note); s.push({date:S.d}); planned++;
+    }
+    setStatus('IPV', planned?'eksik':'tamam', planned? ser.length+' geçerli doz':'Seri tamam');
+  }
+
+  // ================= Hib =================
+  function hibDone(s){ const n=s.length; if(!n) return false; if(s.some(x=>geG(x.date,A({m:15})))) return true; if(geG(s[0].date,A({m:12}))) return n>=2; return n>=3&&geG(s[n-1].date,A({m:12})); }
+  function valHib(list){
+    const ser=[]; let lastAny=null;
+    list.forEach(x=>{
+      if(x.comboEarly){ hist('HIB',x,'invalid','Kombine aşı 6 haftalıktan önce yapılmış'); lastAny=x.date; return; }
+      if(hibDone(ser)){ hist('HIB',x,'extra','Seri tamamlandıktan sonra (kombine aşıyla ek doz, zararsız)'); return; }
+      const n=ser.length;
+      if(!geG(x.date,A({w:6}))){ hist('HIB',x,'invalid','6 haftadan önce'); lastAny=x.date; return; }
+      const mi=(n>0&&geG(x.date,A({m:12})))?{w:8}:{w:4};
+      if(n>0&&!geG(x.date,add(ser[n-1].date,mi))){ hist('HIB',x,'invalid','Önceki dozdan '+spanTxt(mi)+' dolmadan'+(mi.w===8?' (12 ay sonrası doz)':'')); lastAny=x.date; return; }
+      ser.push(x); hist('HIB',x,'valid',(n+1)+'. doz'+(hibDone(ser)?' – seri tamam':''));
+    });
+    return ser;
+  }
+  function planHib(ser){
+    const s=ser.map(x=>({date:x.date})); let g=0, planned=0; const cut=A({m:60}), acc=accelFor('HIB');
+    if(today>=cut){
+      if(asp&&ser.length===0){ const S=sched(today,null,'HIB',{accel:true}); push('HIB',S.d,'Hib – tek doz (≥5 yaş, aspleni, daha önce hiç Hib almamış)','risk',S.note); setStatus('HIB','eksik','Aspleni: tek doz'); }
+      else setStatus('HIB', hibDone(s)?'tamam':'gerekmez', hibDone(s)?'Seri tamam':'Sağlıklı çocukta 5 yaşından sonra gerekmez');
+      return;
+    }
+    while(!hibDone(s)&&g++<6){
+      const n=s.length, r=[{m:2},{m:4},{m:6},{m:18}][Math.min(n,3)]; let e;
+      if(n===0) e=A({w:6});
+      else { const last=s[n-1].date, a1=s[0].date;
+        if(geG(a1,A({m:12}))) e=add(last,{w:8});
+        else if(n===1) e=add(last,{w:4});
+        else if(n===2){ const c=sched(add(last,{w:4}),r,'HIB',{accel:acc}).d; e=(c<A({m:12})&&a1<A({m:7}))? add(last,{w:4}) : maxD(add(last,{w:8}),A({m:12})); }
+        else e=maxD(add(last,{w:8}),A({m:12}));
+      }
+      const S=sched(e,r,'HIB',{accel:acc});
+      if(S.d>=cut&&!asp) break;
+      const fin=hibDone(s.concat([{date:S.d}]));
+      push('HIB',S.d,'Hib '+(n+1)+'. doz'+(fin?(n===0?' (tek doz yeterli)':' (son doz/rapel)'):''),'gbp',S.note); s.push({date:S.d}); planned++;
+    }
+    setStatus('HIB', planned?'eksik':(hibDone(s)?'tamam':'gerekmez'), planned? ser.length+' geçerli doz':'Seri tamam');
+  }
+
+  // ================= KPA =================
+  function pcvDone2(s){ if(!s.length) return false; if(s.some(x=>geG(x.date,A({m:24})))) return true; const bef=s.filter(x=>!geG(x.date,A({m:12}))).length, aft=s.length-bef; return (bef>=2&&aft>=1)||aft>=2; }
+  function pcvDone3(s){ if(!s.length) return false; const aft=s.filter(x=>geG(x.date,A({m:12}))).length, bef=s.length-aft; if(!aft) return false; return s.length>=4||(s.length>=3&&bef<=2)||(s.length>=2&&bef===0); }
+  function valPCV(list,risk){
+    const ser=[]; let lastAny=null;
+    list.forEach(x=>{
+      if(!risk&&pcvDone2(ser)){ hist('PCV',x,'extra','Seri tamamlandıktan sonra'); return; }
+      const n=ser.length;
+      if(!geG(x.date,A({w:6}))){ hist('PCV',x,'invalid','6 haftadan önce'); lastAny=x.date; return; }
+      const mi=(n>0&&geG(x.date,A({m:12})))?{w:8}:{w:4};
+      if(n>0&&!geG(x.date,add(ser[n-1].date,mi))){ hist('PCV',x,'invalid','Önceki dozdan '+spanTxt(mi)+' dolmadan'); lastAny=x.date; return; }
+      ser.push(x); hist('PCV',x,'valid',(n+1)+'. doz'+(x.sub==='pcv20'?' (PCV20)':''));
+    });
+    return ser;
+  }
+  function planPCVHealthy(ser){
+    const s=ser.map(x=>({date:x.date})); let g=0, planned=0;
+    if(today>=A({m:60})){ setStatus('PCV', pcvDone2(s)?'tamam':'gerekmez', pcvDone2(s)?'Seri tamam':'Sağlıklı çocukta 5 yaşından sonra gerekmez'); return s; }
+    while(!pcvDone2(s)&&g++<5){
+      const n=s.length; let e,r;
+      if(n===0){e=A({w:6});r={m:2};}
+      else { const last=s[n-1].date, bef=s.filter(x=>!geG(x.date,A({m:12}))).length; const c=sched(add(last,{w:8}),{m:4},'PCV').d;
+        if(bef<2&&c<A({m:12})){e=add(last,{w:8});r={m:4};} else {e=maxD(add(last,{w:8}),A({m:12}));r={m:12};} }
+      const S=sched(e,r,'PCV'); if(S.d>=A({m:60})) break;
+      const fin=pcvDone2(s.concat([{date:S.d}]));
+      push('PCV',S.d,'KPA '+(n+1)+'. doz'+(fin?(n===0?' (tek doz yeterli)':' (rapel/son doz)'):''),'gbp',S.note); s.push({date:S.d}); planned++;
+    }
+    setStatus('PCV', planned?'eksik':'tamam', planned? ser.length+' geçerli doz (GBP 2+1)':'Seri tamam (GBP 2+1)');
+    return s;
+  }
+  function planPCVRisk(ser,ppsv){
+    const p20=!!O.pcv20, lab=p20?'PCV20':'KPA (PCV13/15)'; const acc=accelFor('PCV');
+    const s=ser.map(x=>({date:x.date,sub:x.sub})); let g=0, planned=0;
+    while(g++<6){
+      const n=s.length; if(pcvDone3(s)) break; let e,r;
+      if(n===0){e=A({w:6});r={m:2};}
+      else { const last=s[n-1].date, bef=s.filter(x=>!geG(x.date,A({m:12}))).length, maxP=s[0].date<A({m:7})?3:2; const rr=[{m:2},{m:4},{m:6}][Math.min(n,2)];
+        const c=sched(add(last,{w:4}),rr,'PCV',{accel:acc}).d;
+        if(bef<maxP&&c<A({m:12})){e=add(last,{w:4});r=rr;} else {e=maxD(add(last,{w:8}),A({m:12}));r={m:12};} }
+      const S=sched(e,r,'PCV',{accel:acc}); if(S.d>=A({m:24})) break;
+      push('PCV',S.d,(p20?'PCV20 (veya PCV15/13)':'KPA')+' '+(n+1)+'. doz (risk grubu: 3+1 şema)','risk',S.note); s.push({date:S.d,sub:p20?'pcv20':'pcv13'}); planned++;
+    }
+    const ref=maxD(today,A({m:24})), total=s.length, any20=s.some(x=>x.sub==='pcv20'), ppsvGiven=ppsv.length>0; let extra=0;
+    if(ref<A({m:72})){ extra = !p20 ? (total>=4?0:total===3?1:2) : (total<3?2:total===3?1:(any20?0:1)); }
+    else if(ref<A({y:19})){ extra = !p20 ? (total===0?1:0) : ((any20||ppsvGiven)?0:1); }
+    let last=s.length?s[s.length-1].date:null;
+    for(let i=0;i<extra;i++){
+      let e=maxD(A({m:24}), last?add(last,{w:8}):null); if(ppsvGiven) e=maxD(e,add(ppsv[ppsv.length-1].date,{w:8}));
+      const S=sched(e,null,'PCV',{accel:true});
+      push('PCV',S.d,lab+' – risk grubu ek doz ('+(ref<A({m:72})?'2–5 yaş':'6–18 yaş')+')','risk',S.note);
+      s.push({date:S.d,sub:p20?'pcv20':'pcv13'}); last=S.d; planned++;
+    }
+    setStatus('PCV', planned?'eksik':'tamam', planned? ser.length+' geçerli doz (risk grubu)':'Risk grubu serisi tamam');
+    return s;
+  }
+  function planPPSV(pcvAll,ppsvSer){
+    if(pcvAll.some(x=>x.sub==='pcv20')){ setStatus('PPSV','gerekmez','PCV20 kullanıldığı için gerekmez'); return; }
+    const need=(asp||hs)?2:1, s=ppsvSer.map(x=>x.date); const lastPCV=pcvAll.length?pcvAll[pcvAll.length-1].date:null; let planned=0;
+    while(s.length<need){
+      const e = s.length===0 ? maxD(A({y:2}), lastPCV?add(lastPCV,{w:8}):null) : add(s[s.length-1],{y:5});
+      const S=sched(e,null,'PPSV',{accel:true});
+      push('PPSV',S.d,'PPSV23 '+(s.length+1)+'. doz'+(s.length===0?' (≥2 yaş, son KPA dozundan ≥8 hafta sonra)':' (ilk dozdan 5 yıl sonra)'),'risk',S.note);
+      s.push(S.d); planned++;
+    }
+    setStatus('PPSV', planned?'eksik':'tamam', planned?ppsvSer.length+' doz':'Tamam');
+  }
+
+  // ================= KKK + Suçiçeği =================
+  function valLive(){
+    const L=use('MMR').concat(use('VAR')).sort((a,c)=>a.date-c.date);
+    const mmr=[], va=[]; let lastM=null, lastV=null;
+    L.forEach(x=>{
+      const isM=x.ag==='MMR', ser=isM?mmr:va, lastSame=isM?lastM:lastV;
+      const setLast=()=>{ if(isM) lastM=x.date; else lastV=x.date; };
+      const other=L.find(y=>y.ag!==x.ag&&y.date<x.date&&dd(y.date,x.date)<28);
+      if(!geG(x.date,A({m:12}))){ const ad=dd(b,x.date); hist(x.ag,x,'extra',(isM&&ad>=266&&ad<=333)?'9–11 ay ek dozu – seriye sayılmaz (beklenen)':'12 ay öncesi – seriye sayılmaz'); setLast(); return; }
+      if(ser.length>=2){ hist(x.ag,x,'extra','Seri tamamlandıktan sonra'); return; }
+      if(other){ hist(x.ag,x,'invalid','Başka bir canlı aşıdan ('+fmt(other.date)+') 28 gün geçmeden; tekrar gerekir'); setLast(); return; }
+      if(blood&&x.date>blood.date&&x.date<add(blood.date,{m:blood.m})){ hist(x.ag,x,'invalid','Kan ürünü/IG sonrası bekleme süresi dolmadan'); setLast(); return; }
+      if(blood&&blood.date>=x.date&&dd(x.date,blood.date)<14){ hist(x.ag,x,'invalid','Aşıdan sonraki 14 gün içinde kan ürünü/IG verilmiş'); setLast(); return; }
+      if(lastSame&&!geG(x.date,add(lastSame,{w:4}))){ hist(x.ag,x,'invalid','Aynı aşının önceki dozundan 4 hafta dolmadan'); setLast(); return; }
+      let note=(ser.length+1)+'. doz';
+      if(!isM&&ser.length===1&&x.date<A({y:13})&&!geG(x.date,add(ser[0].date,{m:3}))) note+=' (<3 ay: geriye dönük özel tolerans ile geçerli)';
+      ser.push(x); setLast(); hist(x.ag,x,'valid',note);
+    });
+    return {mmr,va,lastM,lastV,allLive:L.map(x=>x.date),mmrAll:all.filter(x=>x.ag==='MMR')};
+  }
+  function planLive(v){
+    let contra=null, liveMin=today;
+    if(hs){ if(hs.cg||hs.ongoing) contra='Aktif kronik GVHD veya süren immünsüpresyon: canlı aşılar kontrendike';
+      liveMin=maxD(liveMin,add(hs.T,{m:24}),hs.isEnd?add(hs.isEnd,{m:12}):null,hs.ivig?add(hs.ivig,{m:8}):null); }
+    if(blood&&blood.m>0){ const bl=add(blood.date,{m:blood.m}); if(bl>today){ liveMin=maxD(liveMin,bl); out.notes.push('KKK/suçiçeği: '+blood.t+' sonrası '+blood.m+' ay beklenir; en erken '+fmt(bl)+' (CDC Tablo 3-6).'); } }
+    if(contra){ setStatus('MMR','kontrendike',contra); setStatus('VAR','kontrendike',contra); out.notes.push(contra+'. Koşullar düzeldiğinde 2-1-8 kuralına göre yeniden değerlendirin.'); return; }
+    const live=v.allLive.slice(); const m=v.mmr.map(x=>x.date), va=v.va.map(x=>x.date); let lastM=v.lastM, lastV=v.lastV;
+    const needV=(hs||O.aap||today>=A({y:13}))?2:1;
+    if(!hs&&v.mmrAll.length===0){ const lo=A({d:270}), hi=A({d:329}); const d=maxD(lo,today,liveMin);
+      if(d<=hi){ push('MMR',d,'KKK 9–11 ay ek dozu (seriye sayılmaz)','gbp','HSGM 18.08.2025: 270–329. günler arasında'); live.push(d); lastM=d; } }
+    const cross=d=>{ let ch=true,g=0; while(ch&&g++<12){ ch=false; live.forEach(x=>{ const k=dd(x,d); if(k>0&&k<28){ d=add(x,{d:28}); ch=true; } }); } return d; };
+    let pm=0, pv=0;
+    const pushM=d=>{ push('MMR',d,'KKK '+(m.length+1)+'. doz','gbp',''); m.push(d); live.push(d); lastM=d; pm++; };
+    const pushV=d=>{ const n=va.length+1; const beyond=(n===2&&!hs&&today<A({y:13})); push('VAR',d,'Suçiçeği '+n+'. doz'+(beyond?' (AAP/ACIP; GBP tek doz)':(n===2&&!hs?' (≥13 yaşta 2 doz – ACIP)':'')),beyond||(n===2&&!hs)?'aap':'gbp',''); va.push(d); live.push(d); lastV=d; pv++; };
+    let g=0;
+    while((m.length<2||va.length<needV)&&g++<8){
+      let nm=null, nv=null;
+      if(m.length<2){ const e=m.length===0? maxD(A({m:12}),lastM?add(lastM,{w:4}):null) : maxD(add(m[m.length-1],{w:4}),lastM?add(lastM,{w:4}):null);
+        nm=cross(sched(maxD(e,liveMin),hs?null:(m.length===0?{m:12}:{m:48}),'MMR').d); }
+      if(va.length<needV){ let e; if(va.length===0) e=maxD(A({m:12}),lastV?add(lastV,{w:4}):null); else { const l=va[va.length-1]; e=add(l,{m:3}); const e13=maxD(add(l,{w:4}),A({y:13})); if(e13<e) e=e13; }
+        nv=cross(sched(maxD(e,liveMin),hs?null:(va.length===0?{m:12}:{m:48}),'VAR').d); }
+      if(nm&&nv){ if(Math.abs(dd(nm,nv))<28){ const d=maxD(nm,nv); pushM(d); pushV(d); } else if(nm<nv) pushM(nm); else pushV(nv); }
+      else if(nm) pushM(nm); else if(nv) pushV(nv);
+    }
+    setStatus('MMR', pm>(out.plan.some(p=>p.ag==='MMR'&&/ek dozu/.test(p.label))?1:0)?'eksik':'tamam', v.mmr.length+' geçerli doz');
+    setStatus('VAR', pv?'eksik':'tamam', v.va.length+' geçerli doz'+(needV===1?' (GBP: tek doz)':''));
+  }
+
+  // ================= Hep A =================
+  function valHepA(list){
+    const ser=[];
+    list.forEach(x=>{
+      if(ser.length>=2){ hist('HEPA',x,'extra','Seri tamamlandıktan sonra'); return; }
+      if(!geG(x.date,A({m:12}))){ hist('HEPA',x,'extra','12 ay öncesi – seriye sayılmaz'); return; }
+      if(ser.length===1&&!geG(x.date,add(ser[0].date,{m:6}))){ hist('HEPA',x,'invalid','1. dozdan 6 ay dolmadan'); return; }
+      ser.push(x); hist('HEPA',x,'valid',ser.length+'. doz'+(ser.length===2?' – seri tamam':''));
+    });
+    return ser;
+  }
+  function planHepA(ser,start,src){
+    const s=ser.map(x=>x.date); let planned=0;
+    if(s.length===0){ const S=sched(maxD(A({m:12}),start),start?null:{m:18},'HEPA'); push('HEPA',S.d,'Hep A 1. doz',src,S.note); s.push(S.d); planned++; }
+    if(s.length===1){ const S=sched(add(s[0],{m:6}),start?null:{m:24},'HEPA'); push('HEPA',S.d,'Hep A 2. doz (1. dozdan ≥6 ay)',src,S.note); s.push(S.d); planned++; }
+    setStatus('HEPA', planned?'eksik':'tamam', ser.length+' geçerli doz');
+  }
+
+  // ================= BCG, OPA =================
+  function doBCG(){
+    const l=use('BCG');
+    l.forEach((x,i)=>hist('BCG',x,i===0?'valid':'extra',i===0?'Tek doz – skar olmasa da tekrarlanmaz':'BCG tekrarlanmaz'));
+    if(l.length){ setStatus('BCG','tamam','Tek doz'); return; }
+    if(hs){ setStatus('BCG','kontrendike','Nakil sonrası BCG yapılmaz'); return; }
+    if(today<A({m:3})){ const S=sched(today,{m:2},'BCG'); push('BCG',S.d,S.d<A({m:3})?'BCG':'BCG (önce PPD)','gbp',S.d<A({m:3})?'3. ay dolmadan PPD gerekmez. Ailede immün yetmezlik veya in utero biyolojik ajan maruziyeti varsa ertelenir':'3 ayı dolduran bebekte önce tüberkülin deri testi'); setStatus('BCG','eksik','Yapılmamış'); }
+    else if(today<A({y:6})){ push('BCG',today,'BCG – önce PPD','gbp','3 ayı doldurduğu için önce tüberkülin deri testi; PPD, KKK ile aynı gün veya KKK’dan ≥4 hafta sonra'); setStatus('BCG','eksik','Yapılmamış'); }
+    else setStatus('BCG','gerekmez','Aşısız çocuğa 6 yaşından sonra önerilmez');
+  }
+  function doOPV(){
+    const l=use('OPV'), s=[];
+    l.forEach(x=>{ if(s.length&&!geG(x.date,add(s[s.length-1],{w:4}))){ hist('OPV',x,'invalid','Önceki dozdan 4 hafta dolmadan'); return; } s.push(x.date); hist('OPV',x,'valid',s.length+'. doz'); });
+    if(hs){ setStatus('OPV','kontrendike','İmmün yetmezlikli hastaya OPA yapılmaz; polio İPA ile'); return; }
+    if(O.house){ setStatus('OPV','kontrendike','Evde immün yetmezlikli birey var: OPA yerine İPA'); out.notes.push('Evde immün yetmezlikli birey olduğu için OPA planlanmadı; polio koruması İPA ile sağlanır.'); return; }
+    let planned=0;
+    while(s.length<2){ const n=s.length; const S=sched(n===0?A({m:6}):add(s[n-1],{w:4}),n===0?{m:6}:{m:18},'OPV'); push('OPV',S.d,'OPA '+(n+1)+'. doz','gbp',S.note); s.push(S.d); planned++; }
+    if(planned&&today>=A({y:5})) out.notes.push('OPA: büyük çocukta yakalama uygulaması ve üst yaş sınırı için güncel GBP genelgesine / il sağlık müdürlüğüne danışın.');
+    setStatus('OPV', planned?'eksik':'tamam', (s.length-planned)+' doz');
+  }
+
+  // ================= Program dışı / risk =================
+  function doRota(){
+    const l=use('ROTA'), s=[];
+    l.forEach(x=>{ if(x.date>A({m:8})){ hist('ROTA',x,'invalid','8 ay 0 gün üst sınırından sonra'); return; } if(!geG(x.date,A({w:6}))){ hist('ROTA',x,'invalid','6 haftadan önce'); return; }
+      if(s.length&&!geG(x.date,add(s[s.length-1].date,{w:4}))){ hist('ROTA',x,'invalid','4 hafta dolmadan'); return; }
+      s.push(x); hist('ROTA',x,'valid',(s.length)+'. doz'+(s.length===1&&x.date>A({w:14,d:6})?' (15 haftadan sonra başlanmış; seri tamamlanabilir)':'')); });
+    if(hs){ setStatus('ROTA','kontrendike','İmmün yetmezlik'); return; }
+    const need = s.length? (s.every(x=>x.sub==='rv1')?2:3) : (O.rota==='rv5'?3:2);
+    if(s.length>=need){ setStatus('ROTA','tamam','Seri tamam'); return; }
+    if(s.length===0&&today>A({w:14,d:6})){ setStatus('ROTA','gerekmez','15 hafta 0 gün ve sonrasında seriye başlanmaz'); return; }
+    let planned=0; const ds=s.map(x=>x.date);
+    while(ds.length<need){ const n=ds.length; const S=sched(n===0?A({w:6}):add(ds[n-1],{w:4}),[{m:2},{m:4},{m:6}][n],'ROTA');
+      if(n===0&&S.d>A({w:14,d:6})){ out.notes.push('Rotavirüs: ilk doz 14 hafta 6 günü geçeceği için başlanamaz.'); break; }
+      if(S.d>A({m:8})){ out.notes.push('Rotavirüs: kalan doz(lar) 8 ay 0 gün sınırını aşacağı için yapılamaz.'); break; }
+      push('ROTA',S.d,'Rotavirüs '+(n+1)+'. doz'+(n===0?' (en geç 14 hafta 6 gün)':' (en geç 8 ay 0 gün)'),'aap','SCID ve invajinasyon öyküsünde kontrendike'); ds.push(S.d); planned++; }
+    setStatus('ROTA', planned?'eksik':'gerekmez', s.length+' geçerli doz');
+  }
+  function doFlu(){
+    const want=O.aap||asp||!!hs; const l=use('FLU').filter(x=>geG(x.date,A({m:6})));
+    l.forEach(x=>hist('FLU',x,'valid','Geçerli doz'));
+    if(!want) return;
+    const start=hs?add(hs.T,{m:6}):null; const ref=maxD(today,A({m:6}),start);
+    const seasonStart=add(today,{d:-180}); const season=l.filter(x=>x.date>=seasonStart).length, prior=l.length-season;
+    const need=(ref<A({y:9})&&prior<2)?2:1; let rem=need-season, last=season?l[l.length-1].date:null;
+    const src=hs?'hsct':(asp?'risk':'aap'); let planned=0;
+    for(let i=0;i<rem;i++){ const S=sched(last?add(last,{w:4}):ref,null,'FLU',{min:start}); push('FLU',S.d,'İnfluenza (inaktif) – bu sezon '+(season+i+1)+'. doz',src,i===0?'Her yıl sonbaharda yinelenir; <9 yaşta ilk kez aşılanıyorsa 4 hafta arayla 2 doz':''); last=S.d; planned++; }
+    setStatus('FLU', planned?'eksik':'tamam', planned?'Bu sezon '+need+' doz':'Bu sezon tamam');
+  }
+  function doHPV(){
+    const want=O.aap||!!hs; const l=use('HPV'); const s=[];
+    l.forEach(x=>{ if(!geG(x.date,A({y:9}))){ hist('HPV',x,'invalid','9 yaşından önce'); return; } if(s.length===1&&!geG(x.date,add(s[0],{w:4}))){ hist('HPV',x,'invalid','1. dozdan 4 hafta dolmadan'); return; } s.push(x.date); hist('HPV',x,'valid',s.length+'. doz'); });
+    if(!want) return;
+    const start=hs?add(hs.T,{m:6}):null;
+    if(hs&&today<A({y:9})&&s.length===0){ /* yaş gelince */ }
+    const done=()=>{ if(!s.length) return false; const two=!hs&&s[0]<A({y:15}); if(two&&s.length>=2&&geG(s[1],add(s[0],{m:5}))) return true; return s.length>=3; };
+    let planned=0, g=0;
+    while(!done()&&g++<4){
+      const n=s.length; let e,r=null,lab='HPV '+(n+1)+'. doz';
+      if(n===0){ e=maxD(A({y:9}),start); r=hs?null:{y:11}; }
+      else { const two=!hs&&s[0]<A({y:15});
+        if(two&&n===1){ e=add(s[0],{m:6}); lab+=' (min. 5 ay; 2 dozluk şema tamamlanır)'; }
+        else if(n===1){ e=add(s[0],{m:1}); lab+=' (3 dozluk şema)'; }
+        else { e=maxD(add(s[1],{w:12}),add(s[0],{m:6})); lab+=' (2. dozdan ≥12 hafta, 1. dozdan ≥5 ay)'; } }
+      const S=sched(e,r,'HPV',{min:start}); push('HPV',S.d,lab,hs?'hsct':'aap',n===0?'Başlangıç yaşı şemayı belirler: 9–14 yaş 2 doz; ≥15 yaş veya immün yetmezlik 3 doz':''); s.push(S.d); planned++;
+    }
+    setStatus('HPV', planned?'eksik':'tamam', 'Program dışı');
+  }
+  function menDone(s){ if(!s.length) return false; const a1=s[0]; if(a1<A({m:7})) return s.length>=4&&geG(s[s.length-1],A({m:12})); if(a1<A({m:24})) return s.length>=2&&geG(s[1],A({m:12})); return s.length>=2; }
+  function doMenACWY(){
+    const l=use('MENACWY'), s=[]; l.forEach(x=>{ s.push(x.date); hist('MENACWY',x,'valid',s.length+'. doz'); });
+    if(meningRisk){
+      const start=hs?add(hs.T,{m:6}):null; let g=0, planned=0;
+      while(!menDone(s)&&g++<6){ const n=s.length; let e;
+        if(n===0) e=maxD(A({m:2}),start);
+        else { const a1=s[0], last=s[n-1]; if(a1<A({m:7})) e = n<3? add(last,{w:8}) : maxD(add(last,{w:8}),A({m:12})); else if(a1<A({m:24})) e=maxD(add(a1,{w:12}),A({m:12})); else e=add(last,{w:8}); }
+        const S=sched(e,null,'MENACWY',{accel:true,min:start}); push('MENACWY',S.d,'MenACWY '+(n+1)+'. doz (primer seri)','risk',(n===0?'Minimum yaş ürüne göre değişir (ör. MenACWY-TT AB’de 6 haftadan); prospektüsü kontrol edin. ':'')+S.note); s.push(S.d); planned++; }
+      if(s.length){ const last=s[s.length-1]; const S=sched(add(last,last<A({y:7})?{y:3}:{y:5}),null,'MENACWY'); push('MENACWY',S.d,'MenACWY rapel (sonra her 5 yılda bir)','risk','Risk sürdükçe rapel (ACIP)'); }
+      setStatus('MENACWY','eksik','Risk grubu: primer seri + rapeller'); return;
+    }
+    if(O.aap&&!hs&&today<A({y:19})){
+      let planned=0;
+      if(s.length===0){ const S=sched(A({y:11}),{y:11},'MENACWY'); push('MENACWY',S.d,'MenACWY 1. doz (ergen; ACIP)','aap',''); s.push(S.d); planned++; }
+      if(s.length===1&&s[0]<A({y:16})){ const S=sched(maxD(A({y:16}),add(s[0],{w:8})),{y:16},'MENACWY'); push('MENACWY',S.d,'MenACWY rapel (16 yaş)','aap',''); planned++; }
+      setStatus('MENACWY', planned?'eksik':'tamam','Program dışı');
+    }
+  }
+  function doMenB(){
+    const l=use('MENB'), s=[]; l.forEach(x=>{ s.push(x.date); hist('MENB',x,'valid',s.length+'. doz'); });
+    if(!meningRisk) return;
+    const start=hs?add(hs.T,{m:6}):null; let planned=0, g=0;
+    const firstDate=()=>s[0];
+    function need(){ const a1=firstDate(); if(!a1) return 1; if(a1<A({m:6})) return 4; if(a1<A({m:24})) return 3; if(a1<A({y:10})) return 2; return 3; }
+    while(s.length<need()&&g++<6){
+      const n=s.length; let e, lab='MenB '+(n+1)+'. doz';
+      if(n===0) e=maxD(A({m:2}),start);
+      else { const a1=s[0], last=s[n-1];
+        if(a1<A({m:6})){ if(n<3) e=add(last,{m:1}); else { e=maxD(A({m:12}),add(last,{m:6})); lab+=' (rapel)'; } }
+        else if(a1<A({m:12})){ if(n<2) e=add(last,{m:2}); else { e=maxD(A({m:12}),add(last,{m:2})); lab+=' (rapel, 2. yaşta)'; } }
+        else if(a1<A({m:24})){ if(n<2) e=add(last,{m:2}); else { e=add(last,{m:12}); lab+=' (rapel)'; } }
+        else if(n<2) e=add(last,{m:1});
+        else { e=add(last,{y:1}); lab+=' (rapel 1 yıl sonra; risk sürdükçe 2–3 yılda bir – ACIP)'; } }
+      const S=sched(e,null,'MENB',{accel:true,min:start}); push('MENB',S.d,lab,'risk',(n===0?'4CMenB AB ürün bilgisine göre yaşa özgü şema; prospektüsü doğrulayın. ':'')+S.note); s.push(S.d); planned++;
+    }
+    setStatus('MENB', planned?'eksik':'tamam','Risk grubu');
+  }
+
+  // ================= HKHN =================
+  function planHSCT(){
+    const T=hs.T, s3=add(T,{m:3}), s6=add(T,{m:6}), s12=add(T,{m:12});
+    out.notes.push('Kök hücre nakli: nakil öncesi dozlar sayılmaz; inaktif aşılar KPA için 3., diğerleri için 6. aydan başlar (IDSA 2013). Dozlar arasında minimum aralık (4 hafta) gösterilmiştir; merkezlerin çoğu 1–2 ay aralık kullanır.');
+    out.notes.push('Hep B serisinden 1–2 ay sonra anti-HBs bakın; <10 mIU/mL ise seriyi yineleyin.');
+    // Hep B
+    const hb=valHepB(use('HEPB')); planHepB(hb,s6,'hsct');
+    if(hb.length>=3) setStatus('HEPB','tamam','Nakil sonrası 3 doz');
+    // simple 3-dose series helper
+    function simple(ag,list,label,start,gaps,src,valNote){
+      const s=[]; list.forEach(x=>{ if(x.comboEarly){ hist(ag,x,'invalid','Kombine aşı 6 haftalıktan önce'); return; } if(s.length&&!geG(x.date,add(s[s.length-1],{w:4}))){ hist(ag,x,'invalid','4 hafta dolmadan'); return; } s.push(x.date); hist(ag,x,'valid','Nakil sonrası '+s.length+'. doz'); });
+      let planned=0; while(s.length<gaps.length+1){ const n=s.length; const e=n===0?start:maxD(add(s[n-1],gaps[n-1]),start); const S=sched(e,null,ag,{min:start}); push(ag,S.d,label(n),src,S.note); s.push(S.d); planned++; }
+      setStatus(ag,planned?'eksik':'tamam','Nakil sonrası '+(s.length-planned)+' doz'); return s;
+    }
+    const lt7 = s6<A({y:7});
+    simple('DTAP',use('DTAP'),n=> lt7?'DaBT '+(n+1)+'. doz (nakil sonrası)':(n===0?'Tdap (nakil sonrası 1. doz)':'Td '+(n+1)+'. doz (nakil sonrası)'),s6,lt7?[{w:4},{w:4}]:[{w:4},{m:6}],'hsct');
+    simple('HIB',use('HIB'),n=>'Hib '+(n+1)+'. doz (nakil sonrası; yaştan bağımsız)',s6,[{w:4},{w:4}],'hsct');
+    simple('IPV',use('IPV'),n=>'İPA '+(n+1)+'. doz (nakil sonrası)',s6,[{w:4},{w:4}],'hsct');
+    // PCV
+    const pl=use('PCV'), ps=[]; pl.forEach(x=>{ if(ps.length&&!geG(x.date,add(ps[ps.length-1].date,{w:4}))){ hist('PCV',x,'invalid','4 hafta dolmadan'); return; } ps.push(x); hist('PCV',x,'valid','Nakil sonrası '+ps.length+'. doz'); });
+    const pv=ps.map(x=>({date:x.date,sub:x.sub})); let planned=0;
+    while(pv.length<3){ const n=pv.length; const S=sched(n===0?s3:add(pv[n-1].date,{w:4}),null,'PCV',{min:s3}); push('PCV',S.d,(O.pcv20?'PCV20':'KPA')+' '+(n+1)+'. doz (nakil sonrası)','hsct',S.note); pv.push({date:S.d,sub:O.pcv20?'pcv20':'pcv13'}); planned++; }
+    const ppl=use('PPSV'); ppl.forEach(x=>hist('PPSV',x,'valid','Nakil sonrası doz'));
+    if(pv.length===3&&ppl.length===0){
+      const e=maxD(s12,add(pv[2].date,{w:8})); const S=sched(e,null,'PCV');
+      const usePPSV = !hs.cg && !O.pcv20 && S.d>=A({y:2});
+      if(usePPSV){ push('PPSV',S.d,'PPSV23 (nakil sonrası 4. pnömokok dozu)','hsct','Kronik GVHD yoksa'); setStatus('PPSV','eksik','Nakil sonrası 12. ay'); }
+      else { push('PCV',S.d,(O.pcv20?'PCV20':'KPA')+' 4. doz (nakil sonrası'+(hs.cg?'; kronik GVHD':'')+')','hsct','Kronik GVHD’de PPSV23 yerine 4. konjuge doz'); planned++; setStatus('PPSV','gerekmez',O.pcv20?'PCV20 kullanıldı':'Kronik GVHD / <2 yaş'); }
+    }
+    setStatus('PCV',planned?'eksik':'tamam','Nakil sonrası '+ps.length+' doz');
+    if(maxD(today,s6)>=A({m:12})||A({m:12})<add(s6,{y:1})){ planHepA(valHepA(use('HEPA')),maxD(s6,A({m:12})),'hsct'); }
+    planLive(valLive());
+  }
+
+  // ================= ÇALIŞTIR =================
+  if(hs){
+    planHSCT(); doBCG(); doOPV(); doRota(); doFlu(); doHPV(); doMenACWY(); doMenB();
+    out.notes.push('Nakil sonrası BCG, OPA, rotavirüs ve canlı influenza aşısı yapılmaz. Ev halkı OPA dışındaki tüm aşıları olabilir; suçiçeği aşısı sonrası döküntü gelişirse temas kısıtlanır.');
+  } else {
+    planHepB(valHepB(use('HEPB')),null,'gbp');
+    const dv=valDTaP(use('DTAP')); planDTaP(dv);
+    planIPV(valIPV(use('IPV')));
+    planHib(valHib(use('HIB')));
+    const pcvList=use('PCV'), ppsvList=use('PPSV');
+    ppsvList.forEach(x=>hist('PPSV',x,geG(x.date,A({y:2}))?'valid':'invalid',geG(x.date,A({y:2}))?'Geçerli doz':'2 yaşından önce'));
+    const ppsvValid=ppsvList.filter(x=>geG(x.date,A({y:2})));
+    if(pneumoRisk){ const ps=valPCV(pcvList,true); const pAll=planPCVRisk(ps,ppsvValid); planPPSV(pAll,ppsvValid); }
+    else planPCVHealthy(valPCV(pcvList,false));
+    doOPV(); doBCG();
+    planLive(valLive());
+    planHepA(valHepA(use('HEPA')),null,'gbp');
+    if(O.aap) doRota(); else use('ROTA').forEach(x=>hist('ROTA',x,'valid','Program dışı'));
+    doFlu(); doHPV(); doMenACWY(); doMenB();
+  }
+
+  // ---- notlar
+  if(input.hbsag==='pos') out.notes.push('Anne HBsAg pozitif: doğumda ilk 12 saatte Hep B aşısı + HBIG; seri bitince 9–12. ayda anti-HBs ve HBsAg bakılır. <2000 g bebekte doğum dozu seriye sayılmaz.');
+  if(asp) out.notes.push('Aspleni: penisilin profilaksisi en az 5 yaşına kadar ve splenektomiden sonra en az 1 yıl önerilir; ateşte acil değerlendirme gerekir (AAP Red Book).');
+  if(aspS) out.notes.push('Planlanan splenektomi ('+fmt(aspS)+'): aşılar ameliyattan ≥14 gün önce tamamlanmalı; yetişmeyen dozlar ameliyattan ≥14 gün sonra yapılır.');
+  if(comp) out.notes.push('Kompleman inhibitörü (ekulizumab/ravulizumab) alanlarda aşıya rağmen invaziv meningokok riski sürer; antibiyotik profilaksisi hekimce değerlendirilmelidir.');
+  if(coch) out.notes.push('Kokleer implant: pnömokok aşıları implanttan ≥2 hafta önce tamamlanmalıdır; PPSV23 tek doz yeterlidir (tekrar önerilmez).');
+  if(pneumoRisk&&!hs) out.notes.push(O.pcv20?'Risk grubu pnömokok: PCV20 yolu seçildi; PCV20 alan çocukta PPSV23 gerekmez (CDC).':'Risk grubu pnömokok: PCV13/15 + PPSV23 yolu seçildi. KPA ile PPSV23 aynı gün yapılmaz.');
+  if(asp&&!O.pcv20) out.notes.push('Asplenide MenACWY-D (Menactra) kullanılacaksa KPA serisinden 4 hafta sonra yapılmalıdır; MenACWY-CRM ve -TT için bu kısıt yoktur.');
+
+  out.plan.sort((x,y)=>x.date-y.date||AG_ORDER.indexOf(x.ag)-AG_ORDER.indexOf(y.ag));
+  // seri durumu tamamla
+  ['HEPB','BCG','DTAP','IPV','OPV','HIB','PCV','MMR','VAR','HEPA'].forEach(ag=>{ if(!out.status[ag]) setStatus(ag, out.plan.some(p=>p.ag===ag)?'eksik':'tamam',''); });
+  return out;
+}
+
+function groupVisits(plan){
+  const m=new Map(); plan.forEach(p=>{ const k=iso(p.date); if(!m.has(k)) m.set(k,{date:p.date,items:[]}); m.get(k).items.push(p); });
+  return [...m.values()];
+}
+function suggest(items,date,birth){
+  const A=s=>add(birth,s); const ags=new Set(items.map(i=>i.ag)); const out=[]; const used=new Set();
+  const lt7=date<A({y:7}), lt5=date<A({y:5}), lt6w=date<A({w:6}), gt2=date>=A({y:2});
+  if(ags.has('DTAP')&&lt7&&!lt6w){
+    const dlabel=items.find(i=>i.ag==='DTAP').label;
+    if(/^Td|^Tdap/.test(dlabel)){ /* tek */ }
+    else if(ags.has('HIB')&&lt5){ const ex=[]; if(!ags.has('IPV')) ex.push('İPA'); if(!ags.has('HEPB')) ex.push('Hep B'); out.push('Altılı karma (DaBT-İPA-Hib-HepB)'+(ex.length?' – '+ex.join(' ve ')+' bileşeni ek doz, zararsız':'')+(gt2?' (ürün ruhsat yaşını kontrol edin)':'')); ['DTAP','HIB','IPV','HEPB'].forEach(a=>used.add(a)); }
+    else if(ags.has('IPV')){ out.push('Dörtlü karma (DaBT-İPA)'); used.add('DTAP'); used.add('IPV'); }
+    else { out.push('DaBT-İPA (İPA bileşeni ek doz) veya tekli DaBT'); used.add('DTAP'); }
+  }
+  items.forEach(i=>{
+    if(used.has(i.ag)) return;
+    const map={HEPB:lt6w?'Hep B (tekli)':'Hep B (tekli)',IPV:'İPA (tekli)',HIB:'Hib (tekli)',OPV:'OPA',BCG:/PPD/.test(i.label)?'PPD, ardından BCG':'BCG',PCV:/PCV20/.test(i.label)?'PCV20':'KPA',PPSV:'PPSV23',HEPA:'Hep A',ROTA:'Rotavirüs (oral)',MENACWY:'MenACWY',MENB:'MenB (4CMenB)',HPV:'HPV',FLU:'İnfluenza (inaktif)'};
+    if(i.ag==='DTAP') out.push(/^Tdap/.test(i.label)?'Tdap':/^Td/.test(i.label)?'Td':'DaBT');
+    else if(i.ag==='MMR'||i.ag==='VAR'){ if(used.has('LIVE')) return; if(ags.has('MMR')&&ags.has('VAR')){ out.push('KKK + Suçiçeği (ayrı enjeksiyon; ilk dozda MMRV yerine ayrı aşılar tercih edilir)'); used.add('LIVE'); } else out.push(i.ag==='MMR'?'KKK':'Suçiçeği'); }
+    else out.push(map[i.ag]||AGN[i.ag]);
+    used.add(i.ag);
+  });
+  return [...new Set(out)];
+}
+// ===== ENGINE END =====
+
+// ================= UI =================
+const $=id=>document.getElementById(id);
+const state={doses:[]};
+let uid=1;
+function todayISO(){ return iso(new Date()); }
+
+function initSelects(){
+  $('prod').innerHTML=PROD_ORDER.map(k=>'<option value="'+k+'">'+PRODUCTS[k].name+'</option>').join('');
+  $('blood-type').innerHTML=Object.keys(BLOOD).map(k=>'<option value="'+k+'">'+BLOOD[k].t+' – '+BLOOD[k].m+' ay</option>').join('');
+}
+function readInput(){
+  const r=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+  return {
+    name:$('pname').value.trim(), birth:$('birth').value, today:$('today').value, hbsag:$('hbsag').value,
+    doses:state.doses.map(d=>({product:d.product,date:d.date})),
+    risk:{
+      asplenia:{on:$('asp-on').checked, mode:r('asp-mode'), date:$('asp-date').value},
+      complement:$('comp-on').checked,
+      cochlear:{on:$('coch-on').checked, mode:r('coch-mode'), date:$('coch-date').value},
+      hsct:{on:$('hsct-on').checked, date:$('hsct-date').value, cgvhd:$('hsct-cg').checked, ongoingIS:$('hsct-is').checked, isEnd:$('hsct-isend').value, lastIVIG:$('hsct-ivig').value},
+      blood:{on:$('blood-on').checked, type:$('blood-type').value, date:$('blood-date').value}
+    },
+    opts:{aap:$('opt-aap').checked, pcv20:$('opt-pcv20').checked, house:$('opt-house').checked, rota:$('opt-rota').value}
+  };
+}
+function writeInput(o){
+  $('pname').value=o.name||''; $('birth').value=o.birth||''; $('today').value=o.today||todayISO(); $('hbsag').value=o.hbsag||'unk';
+  state.doses=(o.doses||[]).map(d=>({id:uid++,product:d.product,date:d.date}));
+  const R=o.risk||{}, setR=(n,v)=>{ const el=document.querySelector('input[name="'+n+'"][value="'+v+'"]'); if(el) el.checked=true; };
+  $('asp-on').checked=!!(R.asplenia&&R.asplenia.on); setR('asp-mode',(R.asplenia&&R.asplenia.mode)||'current'); $('asp-date').value=(R.asplenia&&R.asplenia.date)||'';
+  $('comp-on').checked=!!R.complement;
+  $('coch-on').checked=!!(R.cochlear&&R.cochlear.on); setR('coch-mode',(R.cochlear&&R.cochlear.mode)||'current'); $('coch-date').value=(R.cochlear&&R.cochlear.date)||'';
+  const H=R.hsct||{}; $('hsct-on').checked=!!H.on; $('hsct-date').value=H.date||''; $('hsct-cg').checked=!!H.cgvhd; $('hsct-is').checked=!!H.ongoingIS; $('hsct-isend').value=H.isEnd||''; $('hsct-ivig').value=H.lastIVIG||'';
+  const B=R.blood||{}; $('blood-on').checked=!!B.on; if(B.type) $('blood-type').value=B.type; $('blood-date').value=B.date||'';
+  const O=o.opts||{}; $('opt-aap').checked=!!O.aap; $('opt-pcv20').checked=!!O.pcv20; $('opt-house').checked=!!O.house; $('opt-rota').value=O.rota||'rv1';
+  ['asp','comp','coch','hsct','blood'].forEach(k=>{ $('L-'+k).open=$(k+'-on').checked; });
+}
+function renderDoses(){
+  const ul=$('doseList'); const list=state.doses.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  if(!list.length){ ul.innerHTML='<li class="empty">Kayıtlı doz yok – çocuk aşısız kabul edilir.</li>'; return; }
+  const b=pd($('birth').value);
+  ul.innerHTML=list.map(d=>{ const dt=pd(d.date); return '<li><span>'+PRODUCTS[d.product].name+'</span><span class="d">'+(dt?fmt(dt):'')+(b&&dt&&dt>=b?' · '+ageLabel(b,dt):'')+'</span><button class="x" type="button" data-del="'+d.id+'" aria-label="'+PRODUCTS[d.product].name+' dozunu sil">×</button></li>'; }).join('');
+}
+function fillRoutine(){
+  const b=pd($('birth').value), t=pd($('today').value);
+  if(!b||!t){ alert('Önce doğum ve değerlendirme tarihini girin.'); return; }
+  const A=s=>add(b,s), hx=pd(HEXA_START), L=[];
+  const P=(p,s)=>{ const d=A(s); if(d<=t) L.push({product:p,date:iso(d)}); };
+  P('hepb',{d:0});
+  if(A({m:1})<hx) P('hepb',{m:1});
+  P('bcg',{m:2});
+  [{m:2},{m:4},{m:6},{m:18}].forEach(s=>P(A(s)<hx?'penta':'hexa',s));
+  if(A({m:6})<hx) P('hepb',{m:6});
+  P('pcv',{m:2}); P('pcv',{m:4}); P('pcv',{m:12});
+  P('opv',{m:6}); P('opv',{m:18});
+  if(A({d:270})>=pd('2025-08-18')) P('mmr',{d:270});
+  P('mmr',{m:12}); P('vari',{m:12});
+  P('hepa',{m:18}); P('hepa',{m:24});
+  P('mmr',{m:48}); P('tetra',{m:48});
+  P('td',{y:13});
+  state.doses=L.map(d=>({id:uid++,...d}));
+  renderDoses(); run();
+}
+
+const SRC_TXT={gbp:'Ulusal takvim (GBP)',risk:'Özel durum katmanı',aap:'Program dışı (AAP/ACIP)',hsct:'Kök hücre nakli katmanı'};
+const ST_TXT={valid:'Geçerli',invalid:'Geçersiz – tekrar',extra:'Sayılmadı (ek doz)',ignored:'Nakil öncesi'};
+const STS_TXT={tamam:'Tamam',eksik:'Eksik – planlandı',gerekmez:'Gerekmez',kontrendike:'Kontrendike'};
+let lastResult=null;
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function run(){
+  const inp=readInput(); const res=computePlan(inp); lastResult={inp,res};
+  const o=$('out');
+  if(res.error){ o.innerHTML= !inp.birth ? '<div class="empty-plan"><h2>Başlamak için doğum tarihini girin</h2><p>Değerlendirme tarihi bugündür. Ardından yapılmış dozları ekleyin; aşısız çocukta listeyi boş bırakın. Plan her değişiklikte yeniden hesaplanır.</p></div>' : '<div class="err"><h2>Tarihleri kontrol edin</h2><p>'+esc(res.error)+'</p></div>'; return; }
+  const b=pd(inp.birth), t=pd(inp.today);
+  const tags=[]; const R=inp.risk;
+  if(R.asplenia.on) tags.push(R.asplenia.mode==='planned'?'Planlanan splenektomi':'Aspleni');
+  if(R.complement) tags.push('Kompleman eksikliği/inhibitörü');
+  if(R.cochlear.on) tags.push(R.cochlear.mode==='planned'?'Planlanan kokleer implant':'Kokleer implant');
+  if(R.hsct.on) tags.push('Kök hücre nakli');
+  if(R.blood.on) tags.push('Kan ürünü/IG');
+  if(inp.opts.aap) tags.push('AAP/ACIP ek önerileri açık');
+  if(inp.opts.house) tags.push('Evde immün yetmezlikli birey');
+  let h='';
+  h+='<div class="actions"><button type="button" id="bPrint">Yazdır / PDF olarak kaydet</button><button type="button" class="ghost" id="bCsv">Planı CSV indir</button><button type="button" class="ghost" id="bSave">Hasta dosyasını kaydet (.json)</button><button type="button" class="ghost" id="bLoadBtn">Hasta dosyası aç</button><input type="file" id="bLoad" accept="application/json,.json" hidden></div>';
+  h+='<section class="patient" aria-label="Hasta özeti"><span class="age">'+esc(res.age)+'</span><span class="meta">'+(inp.name?esc(inp.name)+' – ':'')+'Doğum '+fmt(b)+', değerlendirme '+fmt(t)+'</span>'+(tags.length?'<div class="tags">'+tags.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>':'')+'</section>';
+  if(res.warn.length) h+='<div class="warn" role="alert"><strong>Dikkat</strong><ul>'+res.warn.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>';
+  // plan
+  const visits=groupVisits(res.plan);
+  h+='<section class="panel"><h2>Aşı planı</h2><div class="legend">'+Object.keys(SRC_TXT).map(k=>'<span><i class="cap '+k+'"></i>'+SRC_TXT[k]+'</span>').join('')+'</div>';
+  if(!visits.length) h+='<div class="empty-plan">Seçilen kapsamda planlanacak doz yok; seriler güncel görünüyor. Program dışı önerileri görmek için Seçenekler bölümünü kullanın.</div>';
+  else {
+    h+='<ol class="ledger">';
+    visits.forEach(v=>{
+      const isNow=iso(v.date)===iso(t);
+      h+='<li class="visit"><div class="stamp'+(isNow?' now':'')+'"><span class="dm">'+String(v.date.getDate()).padStart(2,'0')+'.'+String(v.date.getMonth()+1).padStart(2,'0')+'</span><span class="yr">'+v.date.getFullYear()+(isNow?' – bugün':'')+'</span><span class="ag">'+esc(ageLabel(b,v.date))+'</span></div><div class="vbody"><ul class="doselist">';
+      v.items.forEach(i=>{ h+='<li class="dose"><i class="cap '+i.src+'" title="'+SRC_TXT[i.src]+'"></i><span><span class="t">'+esc(i.label)+'</span>'+(i.note?'<span class="n">'+esc(i.note)+'</span>':'')+'</span></li>'; });
+      h+='</ul><div class="prod"><b>Önerilen uygulama:</b> '+esc(suggest(v.items,v.date,b).join(' + '))+'</div></div></li>';
+    });
+    h+='</ol>';
+  }
+  h+='</section>';
+  // status
+  const sk=AG_ORDER.filter(a=>res.status[a]);
+  h+='<section class="panel"><h2>Seri durumu</h2><div class="status">'+sk.map(a=>{ const s=res.status[a]; return '<div class="st '+s.st+'"><div class="h">'+AGN[a]+'</div><div class="s">'+STS_TXT[s.st]+'</div>'+(s.txt?'<div class="x">'+esc(s.txt)+'</div>':'')+'</div>'; }).join('')+'</div></section>';
+  // history
+  const hist=res.hist.slice().sort((x,y)=>x.date-y.date||AG_ORDER.indexOf(x.ag)-AG_ORDER.indexOf(y.ag));
+  h+='<section class="panel"><h2>Yapılmış dozların değerlendirmesi</h2>';
+  if(!hist.length) h+='<p class="hint">Kayıtlı doz yok.</p>';
+  else h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>Tarih</th><th>Yaş</th><th>Antijen</th><th>Ürün</th><th>Durum</th><th>Açıklama</th></tr></thead><tbody>'+hist.map(x=>'<tr><td class="num">'+fmt(x.date)+'</td><td class="num">'+esc(x.age)+'</td><td>'+AGN[x.ag]+'</td><td>'+esc(x.prod)+'</td><td><span class="pill '+x.status+'">'+ST_TXT[x.status]+'</span></td><td>'+esc(x.note)+'</td></tr>').join('')+'</tbody></table></div>';
+  h+='</section>';
+  // notes
+  const notes=res.notes.concat([
+    '4 gün kuralı: minimum yaş/aralıktan ≤4 gün erken doz geçerlidir; iki farklı canlı aşı arasındaki 28 güne uygulanmaz.',
+    'Seri hiçbir zaman yeniden başlatılmaz; geç kalan çocukta minimum aralıklar kullanılır, zamanında olan çocukta ulusal takvim yaşları korunur.',
+    'Ulusal takvime göre suçiçeği tek doz, KPA 2+1 şemadır; AAP/ACIP önerileri "Seçenekler"den açılabilir.'
+  ]);
+  h+='<section class="panel"><h2>Klinik notlar</h2><ul class="notes">'+notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul></section>';
+  h+='<section class="panel"><h2>Kaynaklar</h2><ul class="src">'+
+    '<li>T.C. Sağlık Bakanlığı. Ulusal Çocukluk Dönemi Aşılama Takvimi (2025); altı bileşenli karma aşıya geçiş (14.04.2025).</li>'+
+    '<li>HSGM. 9–11 Ay Ek Doz KKK Aşısı Uygulaması, 18.08.2025, E-21001706-131.10.02-285237240.</li>'+
+    '<li>CDC/ACIP. General Best Practice Guidelines for Immunization – Timing and Spacing of Immunobiologics (Tablo 3-2, 3-4, 3-5, 3-6).</li>'+
+    '<li>CDC. Child and Adolescent Immunization Schedule – Notes ve catch-up tabloları (pnömokok, Hib, MenACWY, MenB risk grubu önerileri).</li>'+
+    '<li>AAP. Red Book 2024–2027 ve Recommended Childhood and Adolescent Immunization Schedule: United States, 2026.</li>'+
+    '<li>Rubin LG ve ark. 2013 IDSA clinical practice guideline for vaccination of the immunocompromised host. Clin Infect Dis 2014;58:e44–100.</li>'+
+    '<li>WHO. Human papillomavirus vaccines: WHO position paper, December 2022.</li>'+
+    '<li>4CMenB (Bexsero) ve MenACWY ürünleri için AB ürün bilgileri (SmPC).</li></ul><p class="printver">Bu plan Aşı Yakalama Planlayıcı sürüm '+APP_VERSION+' ile oluşturuldu; kural güncellemesi '+RULES_DATE+'. Dayanak: '+RULES_BASIS+'.</p></section>';
+  o.innerHTML=h;
+  $('bPrint').onclick=()=>window.print();
+  $('bCsv').onclick=downloadCSV;
+  $('bSave').onclick=saveJSON;
+  $('bLoadBtn').onclick=()=>$('bLoad').click();
+  $('bLoad').onchange=loadJSON;
+}
+function download(name,text,type){ const blob=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
+function fileStem(){ const n=(lastResult.inp.name||'hasta').replace(/[^\wığüşöçİĞÜŞÖÇ-]+/g,'_'); return n+'_'+lastResult.inp.today; }
+function downloadCSV(){
+  if(!lastResult||lastResult.res.error) return; const b=pd(lastResult.inp.birth);
+  const rows=[['Tarih','Yas','Antijen','Doz','Kaynak','Not']].concat(lastResult.res.plan.map(p=>[fmt(p.date),ageLabel(b,p.date),AGN[p.ag],p.label,SRC_TXT[p.src],p.note]));
+  rows.push([]); rows.push(['Aşı Yakalama Planlayıcı sürüm '+APP_VERSION+'; kural güncellemesi '+RULES_DATE]);
+  const csv='\ufeff'+rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  download('asi_plani_'+fileStem()+'.csv',csv,'text/csv;charset=utf-8');
+}
+function saveJSON(){ download('asi_hasta_'+fileStem()+'.json',JSON.stringify(readInput(),null,2),'application/json'); }
+function loadJSON(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ writeInput(JSON.parse(r.result)); renderDoses(); run(); }catch(err){ alert('Dosya okunamadı: geçerli bir hasta dosyası (.json) seçin.'); } }; r.readAsText(f); }
+
+function bind(){
+  $('addDose').onclick=()=>{ const p=$('prod').value, d=$('pdate').value; if(!d){ $('pdate').focus(); return; } state.doses.push({id:uid++,product:p,date:d}); renderDoses(); run(); };
+  $('doseList').onclick=e=>{ const id=e.target.getAttribute('data-del'); if(!id) return; state.doses=state.doses.filter(d=>String(d.id)!==id); renderDoses(); run(); };
+  $('fillRoutine').onclick=fillRoutine;
+  $('clearDoses').onclick=()=>{ state.doses=[]; renderDoses(); run(); };
+  document.querySelector('.form').addEventListener('change',e=>{
+    const t=e.target; if(t.id&&/-on$/.test(t.id)){ const k=t.id.replace('-on',''); $('L-'+k).open=t.checked; }
+    if(t.id==='birth') renderDoses();
+    if(t.id!=='prod'&&t.id!=='pdate') run();
+  });
+  document.querySelectorAll('details.layer summary input').forEach(cb=>cb.addEventListener('click',e=>e.stopPropagation()));
+}
+// ---------- PWA: sürüm, yükleme, güncelleme ----------
+(function(){
+  const vl=$('verLine'); vl.innerHTML='Sürüm '+APP_VERSION+', kural güncellemesi '+RULES_DATE+'<span class="offline-tag" id="offTag">Çevrimdışı</span>';
+  const off=()=>$('offTag').classList.toggle('show',!navigator.onLine);
+  window.addEventListener('online',off); window.addEventListener('offline',off); off();
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(isIOS && !standalone) $('iosHint').classList.add('show');
+  let deferred=null;
+  window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferred=e; $('installBtn').classList.add('show'); });
+  $('installBtn').onclick=async()=>{ if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred=null; $('installBtn').classList.remove('show'); };
+  window.addEventListener('appinstalled',()=>$('installBtn').classList.remove('show'));
+  if('serviceWorker' in navigator && location.protocol!=='file:'){
+    let waiting=null, userAsked=false, reloading=false;
+    const offer=w=>{ waiting=w; $('updBar').classList.add('show'); };
+    $('updBtn').onclick=()=>{ if(!waiting) return; userAsked=true; waiting.postMessage('SKIP_WAITING'); };
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!userAsked||reloading) return; reloading=true; location.reload(); });
+    navigator.serviceWorker.register('sw.js').then(reg=>{
+      if(reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
+      reg.addEventListener('updatefound',()=>{ const nw=reg.installing; nw.addEventListener('statechange',()=>{ if(nw.state==='installed' && navigator.serviceWorker.controller) offer(nw); }); });
+      setInterval(()=>reg.update().catch(()=>{}), 60*60*1000);
+    }).catch(()=>{});
+  }
+})();
+initSelects();
+$('today').value=todayISO();
+bind(); renderDoses(); run();
+</script>
+</body>
+</html>
