@@ -1,7 +1,7 @@
 /* Aşı Yakalama Planlayıcı – service worker
    Yeni sürüm yayınlarken YALNIZCA aşağıdaki VERSION değerini değiştirin
    (index.html içindeki APP_VERSION ile aynı olmalı). */
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const CACHE = 'asi-planlayici-' + VERSION;
 const ASSETS = [
   './',

@@ -2,6 +2,10 @@
 
 Bu klasör, planlayıcının telefona ve bilgisayara **uygulama olarak yüklenebilen** sürümüdür. Yüklendikten sonra kendi simgesiyle açılır, internet olmadan çalışır ve girilen hasta verisi cihazdan çıkmaz (sunucuya hiçbir veri gönderilmez).
 
+## Özel durum katmanları
+
+Aspleni / splenektomi, kompleman eksikliği / inhibitörü, kokleer implant, hematopoetik kök hücre nakli, **solid organ nakli (öncesi / sonrası – sürüm 1.1.0)**, kan ürünü / immünglobulin.
+
 ## Klasör içeriği
 
 | Dosya | Görevi |

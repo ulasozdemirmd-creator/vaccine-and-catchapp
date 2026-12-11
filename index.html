@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12343B">
-<meta name="description" content="Türkiye GBP 2025 tabanlı çocukluk çağı aşı yakalama planlayıcısı; aspleni, kokleer implant ve kök hücre nakli katmanları.">
+<meta name="description" content="Türkiye GBP 2025 tabanlı çocukluk çağı aşı yakalama planlayıcısı; aspleni, kokleer implant, kök hücre nakli ve solid organ nakli (öncesi/sonrası) katmanları.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -21,6 +21,7 @@
   --risk:#7A3E9D; --risk-bg:#F2E9F7;
   --aap:#1F6F78; --aap-bg:#E2F1F2;
   --hsct:#9A4A12; --hsct-bg:#FBEEE4;
+  --sot:#A3245A; --sot-bg:#FBE8F0;
   --ok:#1E7B4F; --ok-bg:#E3F3EA;
   --bad:#B3261E; --bad-bg:#FBE9E7;
   --extra:#8A5A00; --extra-bg:#FBF2DD;
@@ -48,7 +49,7 @@ header.top p{margin:4px 0 0;color:var(--ink-2);max-width:70ch;font-size:.92rem}
 .form{position:sticky;top:12px}
 @media (max-width:980px){.form{position:static}}
 label{display:block;font-size:.84rem;font-weight:600;color:var(--ink-2);margin:10px 0 4px}
-input[type=date],input[type=text],select{width:100%;padding:8px 10px;border:1px solid #B9CFCB;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+input[type=date],input[type=text],input[type=number],select{width:100%;padding:8px 10px;border:1px solid #B9CFCB;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
 input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #7FA8F0;outline-offset:2px}
 .row{display:flex;gap:8px;align-items:flex-end}
 .row>*{flex:1}
@@ -98,7 +99,9 @@ details.layer .body{padding:0 0 12px}
 .doselist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .dose{display:flex;gap:10px;align-items:flex-start}
 .cap{flex:0 0 auto;width:12px;height:12px;border-radius:3px;margin-top:5px;background:var(--gbp)}
-.cap.risk{background:var(--risk)} .cap.aap{background:var(--aap)} .cap.hsct{background:var(--hsct)}
+.cap.risk{background:var(--risk)} .cap.aap{background:var(--aap)} .cap.hsct{background:var(--hsct)} .cap.sot{background:var(--sot)}
+#L-sot:not(.post) .sot-post{display:none}
+.src a{color:var(--gbp);word-break:break-word}
 .dose .t{font-weight:600}
 .dose .n{display:block;font-size:.8rem;color:var(--ink-2)}
 .prod{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
@@ -162,7 +165,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
   <header class="top">
     <div>
       <h1>Aşı Yakalama Planlayıcı</h1>
-      <p>Türkiye Ulusal Çocukluk Dönemi Aşılama Takvimi (2025) temel alınır. Geçmiş dozlar ACIP minimum yaş ve aralık kurallarına göre doğrulanır; aspleni, kokleer implant ve kök hücre nakli için ek katmanlar uygulanır.</p>
+      <p>Türkiye Ulusal Çocukluk Dönemi Aşılama Takvimi (2025) temel alınır. Geçmiş dozlar ACIP minimum yaş ve aralık kurallarına göre doğrulanır; aspleni, kokleer implant, kök hücre nakli ve solid organ nakli (öncesi/sonrası) için ek katmanlar uygulanır.</p>
     </div>
     <div>
       <p class="disc">Klinik karar destek aracıdır; hekim değerlendirmesinin yerini almaz. Ürün ruhsat yaşları ve güncel Bakanlık genelgeleri uygulamadan önce doğrulanmalıdır.</p>
@@ -257,6 +260,36 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
           </div>
         </details>
 
+        <details class="layer" id="L-sot">
+          <summary><input type="checkbox" id="sot-on" aria-label="Solid organ nakli katmanını aç"> Solid organ nakli (öncesi / sonrası)</summary>
+          <div class="body">
+            <div class="seg" role="radiogroup" aria-label="Nakil dönemi">
+              <label><input type="radio" name="sot-mode" value="pre" checked> Nakil adayı (nakil öncesi)</label>
+              <label><input type="radio" name="sot-mode" value="post"> Nakil yapıldı (nakil sonrası)</label>
+            </div>
+            <label for="sot-organ">Organ</label>
+            <select id="sot-organ"><option value="liver">Karaciğer</option><option value="kidney">Böbrek</option><option value="heart">Kalp</option><option value="lung">Akciğer</option><option value="intestine">İnce bağırsak / multiviseral</option></select>
+            <label for="sot-date" id="sot-date-l">Beklenen nakil tarihi (biliniyorsa)</label>
+            <input id="sot-date" type="date">
+            <label for="sot-hbs">Anti-HBs (mIU/mL, biliniyorsa)</label>
+            <input id="sot-hbs" type="number" min="0" step="any" inputmode="decimal">
+            <div class="row">
+              <div><label for="sot-mea">Kızamık IgG</label><select id="sot-mea"><option value="unk">Bakılmadı</option><option value="neg">Negatif</option><option value="pos">Pozitif</option></select></div>
+              <div><label for="sot-vzv">VZV IgG</label><select id="sot-vzv"><option value="unk">Bakılmadı</option><option value="neg">Negatif</option><option value="pos">Pozitif</option></select></div>
+            </div>
+            <div class="sot-post">
+              <label for="sot-rej">Son akut rejeksiyon tarihi (varsa)</label>
+              <input id="sot-rej" type="date">
+              <div class="row">
+                <div><label for="sot-dep">Son deplesyon tedavisi</label><select id="sot-dep"><option value="">Yok</option><option value="atg">ATG</option><option value="rtx">Rituksimab</option><option value="alem">Alemtuzumab</option></select></div>
+                <div><label for="sot-depdate">Tarihi</label><input id="sot-depdate" type="date"></div>
+              </div>
+              <label class="check"><input type="checkbox" id="sot-live"> Canlı aşı ölçütleri karşılanıyor (IPTA 2019: karaciğer/böbrek alıcısı, klinik olarak stabil, düşük düzey immünsüpresyon – takrolimus &lt;8 ng/mL veya siklosporin &lt;100 ng/mL iki ölçümde, prednizon &lt;2 mg/kg/gün ve &lt;20 mg/gün; yaşa göre ALC ve CD4, IgG normal; mikofenolat yok)</label>
+            </div>
+            <p class="hint" id="sot-hint"></p>
+          </div>
+        </details>
+
         <details class="layer" id="L-blood">
           <summary><input type="checkbox" id="blood-on" aria-label="Kan ürünü katmanını aç"> Yakın zamanda kan ürünü / immünglobulin</summary>
           <div class="body">
@@ -285,9 +318,9 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 </div>
 
 <script>
-const APP_VERSION='1.0.0';
-const RULES_DATE='07.10.2026';
-const RULES_BASIS='Türkiye GBP 2025 (altılı karma 14.04.2025; 9–11 ay ek doz KKK 18.08.2025), CDC/ACIP genel kurallar, IDSA 2013';
+const APP_VERSION='1.1.0';
+const RULES_DATE='11.12.2026';
+const RULES_BASIS='Türkiye GBP 2025 (altılı karma 14.04.2025; 9–11 ay ek doz KKK 18.08.2025), CDC/ACIP genel kurallar, IDSA 2013; solid organ nakli: ERN TransplantChild 2026, AST IDCOP 2019, IPTA 2019 canlı aşı uzlaşısı';
 // ===== ENGINE START =====
 const DAYMS = 86400000;
 function pd(s){ if(!s||typeof s!=='string') return null; const p=s.split('-').map(Number); if(p.length!==3||p.some(isNaN)) return null; return new Date(p[0],p[1]-1,p[2],12); }
@@ -339,6 +372,9 @@ const BLOOD={
   ivig2g:{t:'IVIG 2 g/kg (Kawasaki)',m:11}, mab:{t:'RSV monoklonal antikoru (palivizumab, nirsevimab)',m:0}
 };
 const HEXA_START='2025-04-14';
+const ORGAN={liver:'Karaciğer',kidney:'Böbrek',heart:'Kalp',lung:'Akciğer',intestine:'İnce bağırsak / multiviseral'};
+const LIVE_AG=['MMR','VAR','BCG','OPV','ROTA'];
+function numv(x){ if(x===null||x===undefined||x==='') return null; const v=parseFloat(String(x).replace(',','.')); return isFinite(v)?v:null; }
 
 function computePlan(input){
   const out={hist:[],plan:[],warn:[],notes:[],status:{},error:null};
@@ -361,11 +397,29 @@ function computePlan(input){
     else if(T>today) out.warn.push('Nakil tarihi değerlendirme tarihinden sonra; nakil sonrası şema nakil tarihine göre hesaplandı. Nakil öncesi aşılama için merkez protokolüne bakınız.');
     if(T){ hs={T, cg:!!R.hsct.cgvhd, ongoing:!!R.hsct.ongoingIS, isEnd:pd(R.hsct.isEnd), ivig:pd(R.hsct.lastIVIG)}; if(hs.T<b){ out.warn.push('Nakil tarihi doğumdan önce görünüyor.'); hs=null; } }
   }
+  // ---- solid organ nakli (SOT)
+  let so=null;
+  if(R.sot&&R.sot.on){
+    if(hs) out.warn.push('Kök hücre nakli ve solid organ nakli katmanları birlikte açık: plan kök hücre nakli kurallarıyla hesaplandı; organ nakli önerilerini nakil ekibiyle birlikte değerlendirin.');
+    else {
+      let post=R.sot.mode==='post', T=pd(R.sot.date);
+      if(T&&T<b){ out.warn.push('Nakil tarihi doğumdan önce görünüyor; tarih dikkate alınmadı.'); T=null; }
+      if(post&&T&&T>today){ out.warn.push('"Nakil yapıldı" seçili ama nakil tarihi ileri bir tarih: plan nakil adayı kurallarıyla hesaplandı.'); post=false; }
+      if(!post&&T&&T<=today){ out.warn.push('Beklenen nakil tarihi geçmiş görünüyor: nakil yapıldıysa "Nakil yapıldı" seçeneğini işaretleyin. Tarih dikkate alınmadı.'); T=null; }
+      if(post&&!T) out.warn.push('Solid organ nakli sonrası seçildi ama nakil tarihi girilmedi: inaktif aşıların nakilden ≥3 ay sonraya alınması ve canlı aşı süreleri hesaplanamadı.');
+      so={post, pre:!post, T, organ:ORGAN[R.sot.organ]?R.sot.organ:'liver', hbs:numv(R.sot.antiHBs), mea:R.sot.measles||'unk', vzv:R.sot.vzv||'unk',
+          rej:post?pd(R.sot.rejection):null, dep:post?(R.sot.depletion||''):'', depD:post?pd(R.sot.depletionDate):null, live:post&&!!R.sot.liveCriteria};
+      if(so.dep&&!so.depD) out.warn.push('Deplesyon tedavisi seçildi ama tarihi girilmedi; bekleme süresi hesaplanamadı.');
+      if(so.pre&&so.T&&dd(today,so.T)<28) out.warn.push('Beklenen nakle 4 haftadan az kaldı: canlı aşılar artık yapılamaz; inaktif aşılar nakilden ≥2 hafta önceye yetişmiyorsa nakil sonrası 3. aydan itibaren planlandı (ERN TransplantChild 2026).');
+      if(so.post&&so.rej&&so.rej<=today&&dd(so.rej,today)<60) out.warn.push('Son 2 ay içinde akut rejeksiyon: aşılar mümkünse stabil, düşük düzey idame immünsüpresyona dönüldükten sonra yapılmalı (ERN TransplantChild 2026, 2-B).');
+    }
+  }
+  const postMin = ag => { if(!so||!so.post) return null; const v=[]; if(so.T) v.push(add(so.T, ag==='FLU'?{m:1}:{m:3})); if(so.dep==='rtx'&&so.depD) v.push(add(so.depD,{m:6})); return v.length?maxD.apply(null,v):null; };
   let blood=null;
   if(R.blood&&R.blood.on){ const t=BLOOD[R.blood.type], d=pd(R.blood.date); if(t&&d) blood={t:t.t, m:t.m, date:d}; else out.warn.push('Kan ürünü katmanı açık ama ürün veya tarih eksik.'); }
   if(asp&&R.asplenia.mode==='planned'&&!aspS) out.warn.push('Planlanan splenektomi seçildi ama ameliyat tarihi girilmedi.');
   if(coch&&R.cochlear.mode==='planned'&&!cochS) out.warn.push('Planlanan kokleer implant seçildi ama ameliyat tarihi girilmedi.');
-  const meningRisk = asp||comp, pneumoRisk = asp||coch||!!hs;
+  const meningRisk = asp||comp, pneumoRisk = asp||coch||!!hs||!!so;
 
   // ---- ameliyat pencereleri
   const windows=[];
@@ -375,11 +429,17 @@ function computePlan(input){
 
   function sched(e,r,ag,opt){
     opt=opt||{}; let d=maxD(e,today), note='';
-    if(r&&!opt.accel){ const rd=A(r); if(rd>d) d=rd; }
+    const acc=opt.accel||(so&&so.pre&&!opt.noAccel);   // nakil adayı: hızlandırılmış (minimum yaş/aralık) şema
+    if(r&&!acc){ const rd=A(r); if(rd>d) d=rd; }
     if(opt.min) d=maxD(d,opt.min);
     windows.forEach(w=>{ if(w.ags.includes(ag)){ const lo=add(w.S,{d:-14}), hi=add(w.S,{d:14}); if(d>lo&&d<hi){ d=hi; note=w.label+' öncesi 14 güne yetişmediği için ameliyattan ≥14 gün sonraya planlandı'; } } });
+    if(so&&!LIVE_AG.includes(ag)){
+      if(so.post){ const mn=postMin(ag); if(mn&&d<mn){ d=mn; note=(note?note+'; ':'')+(ag==='FLU'?'Nakilden ≥1 ay sonra (ERN 2026)':'Nakil sonrası inaktif aşılar ≥3. aydan (ERN 2026; AST 2019)')+(so.dep==='rtx'&&so.depD&&add(so.depD,{m:6})>=d?'; rituksimabdan ≥6 ay (CDC)':''); } }
+      else if(so.T){ const lo=add(so.T,{d:-14}), hi=add(so.T,{m:3}); if(d>lo&&d<hi){ d=hi; note=(note?note+'; ':'')+'Nakilden ≥2 hafta önceye yetişmediği için nakil sonrası 3. aya planlandı (ERN 2026; AST 2019)'; } }
+    }
     return {d, note};
   }
+  const liveBlocked = d => !!(so&&so.pre&&so.T&&d>add(so.T,{d:-28}));
   function push(ag,d,label,src,note){ out.plan.push({ag, date:d, label, src, note:note||''}); }
   function hist(ag,x,st,note){ out.hist.push({ag, date:x.date, age:ageLabel(b,x.date), prod:x.pname, status:st, note:note||''}); }
   function setStatus(ag,st,txt){ out.status[ag]={st,txt:txt||''}; }
@@ -478,7 +538,7 @@ function computePlan(input){
     }
     if(!booster){
       const last=s.length?s[s.length-1].date:null;
-      const S=sched(last?add(last,{w:4}):today,{y:13},'DTAP');
+      const S=sched(last?add(last,{w:4}):today,{y:13},'DTAP',{noAccel:true});
       push('DTAP',S.d,'Td – 13 yaş rapeli','gbp',S.note);
     } else if(v.lastTet||s.length){
       const last=s.length? maxD(s[s.length-1].date, v.lastTet) : v.lastTet;
@@ -539,7 +599,7 @@ function computePlan(input){
     const s=ser.map(x=>({date:x.date})); let g=0, planned=0; const cut=A({m:60}), acc=accelFor('HIB');
     if(today>=cut){
       if(asp&&ser.length===0){ const S=sched(today,null,'HIB',{accel:true}); push('HIB',S.d,'Hib – tek doz (≥5 yaş, aspleni, daha önce hiç Hib almamış)','risk',S.note); setStatus('HIB','eksik','Aspleni: tek doz'); }
-      else setStatus('HIB', hibDone(s)?'tamam':'gerekmez', hibDone(s)?'Seri tamam':'Sağlıklı çocukta 5 yaşından sonra gerekmez');
+      else setStatus('HIB', hibDone(s)?'tamam':'gerekmez', hibDone(s)?'Seri tamam':(so?'5 yaşından sonra rutin önerilmez; organ nakli tek başına Hib endikasyonu değildir (CDC)':'Sağlıklı çocukta 5 yaşından sonra gerekmez'));
       return;
     }
     while(!hibDone(s)&&g++<6){
@@ -616,7 +676,7 @@ function computePlan(input){
   }
   function planPPSV(pcvAll,ppsvSer){
     if(pcvAll.some(x=>x.sub==='pcv20')){ setStatus('PPSV','gerekmez','PCV20 kullanıldığı için gerekmez'); return; }
-    const need=(asp||hs)?2:1, s=ppsvSer.map(x=>x.date); const lastPCV=pcvAll.length?pcvAll[pcvAll.length-1].date:null; let planned=0;
+    const need=(asp||hs||so)?2:1, s=ppsvSer.map(x=>x.date); const lastPCV=pcvAll.length?pcvAll[pcvAll.length-1].date:null; let planned=0;
     while(s.length<need){
       const e = s.length===0 ? maxD(A({y:2}), lastPCV?add(lastPCV,{w:8}):null) : add(s[s.length-1],{y:5});
       const S=sched(e,null,'PPSV',{accel:true});
@@ -647,6 +707,7 @@ function computePlan(input){
     return {mmr,va,lastM,lastV,allLive:L.map(x=>x.date),mmrAll:all.filter(x=>x.ag==='MMR')};
   }
   function planLive(v){
+    if(so) return planLiveSOT(v);
     let contra=null, liveMin=today;
     if(hs){ if(hs.cg||hs.ongoing) contra='Aktif kronik GVHD veya süren immünsüpresyon: canlı aşılar kontrendike';
       liveMin=maxD(liveMin,add(hs.T,{m:24}),hs.isEnd?add(hs.isEnd,{m:12}):null,hs.ivig?add(hs.ivig,{m:8}):null); }
@@ -674,6 +735,62 @@ function computePlan(input){
     setStatus('VAR', pv?'eksik':'tamam', v.va.length+' geçerli doz'+(needV===1?' (GBP: tek doz)':''));
   }
 
+  function planLiveSOT(v){
+    const imm={MMR:so.mea==='pos',VAR:so.vzv==='pos'}, immTxt=ag=>(ag==='MMR'?'Kızamık':'VZV')+' IgG pozitif: bağışık kabul edildi';
+    const live=v.allLive.slice(); const m=v.mmr.map(x=>x.date), va=v.va.map(x=>x.date); let lastM=v.lastM, lastV=v.lastV;
+    const cross=d=>{ let ch=true,g=0; while(ch&&g++<12){ ch=false; live.forEach(x=>{ const k=dd(x,d); if(k>0&&k<28){ d=add(x,{d:28}); ch=true; } }); } return d; };
+    let bl=null; if(blood&&blood.m>0){ bl=add(blood.date,{m:blood.m}); if(bl>today) out.notes.push('KKK/suçiçeği: '+blood.t+' sonrası '+blood.m+' ay beklenir; en erken '+fmt(bl)+' (CDC Tablo 3-6).'); else bl=null; }
+    // ---- NAKİL SONRASI
+    if(so.post){
+      const okOrg=so.organ==='liver'||so.organ==='kidney', ok=so.live&&okOrg;
+      if(so.live&&!okOrg) out.warn.push('Canlı aşı ölçütleri işaretlendi ancak '+ORGAN[so.organ].toLocaleLowerCase('tr-TR')+' naklinde nakil sonrası canlı aşı için kanıt yok veya sınırlı (IPTA 2019; ERN TransplantChild 2026, 1-C): canlı aşı planlanmadı.');
+      if(!ok){
+        ['MMR','VAR'].forEach(ag=>{ if(imm[ag]) setStatus(ag,'tamam',immTxt(ag)); else setStatus(ag,'kontrendike','Nakil sonrası canlı aşılar rutin olarak yapılmaz'); });
+        out.notes.push('Organ nakli sonrası KKK ve suçiçeği rutin olarak yapılmaz. Seçilmiş karaciğer/böbrek alıcılarında (nakilden ≥1 yıl, rejeksiyondan ≥2 ay, ATG/rituksimabdan ≥12 ay, alemtuzumabdan ≥24 ay, düşük düzey immünsüpresyon, uygun ALC/CD4/IgG) uzman değerlendirmesiyle düşünülebilir (IPTA 2019; ERN TransplantChild 2026, 2-C). Bağışık olmayan hasta kızamık veya suçiçeği ile temas ederse hemen başvurmalı; temas sonrası profilaksi hekimce değerlendirilir.');
+        return;
+      }
+      const mn=maxD(today, so.T?add(so.T,{m:12}):null, so.rej?add(so.rej,{m:2}):null, (so.depD&&(so.dep==='atg'||so.dep==='rtx'))?add(so.depD,{m:12}):null, (so.depD&&so.dep==='alem')?add(so.depD,{m:24}):null, bl);
+      const needVar=!imm.VAR&&(so.vzv==='neg'||va.length<2), needMmr=!imm.MMR&&(so.mea==='neg'||m.length<2);
+      let d=mn;
+      if(needVar){ for(let i=0;i<2;i++){ d=cross(d); push('VAR',d,'Suçiçeği '+(i+1)+'. doz (nakil sonrası, seçilmiş hasta)','sot',i===0?'IPTA 2019: nakilden ≥1 yıl, rejeksiyondan ≥2 ay, düşük düzey immünsüpresyon; ilk canlı aşı olarak suçiçeği makul (antiviral tedavi mevcut). MMRV kullanılmaz.':'1. dozdan ≥4 hafta (IPTA 2019)'); live.push(d); d=add(d,{w:4}); } setStatus('VAR','eksik','Seçilmiş hasta: 2 doz'+(so.vzv==='unk'?' (önce VZV IgG)':'')); }
+      else setStatus('VAR','tamam', imm.VAR?immTxt('VAR'):v.va.length+' geçerli doz');
+      if(needMmr){ d=cross(d); push('MMR',d,'KKK (nakil sonrası, seçilmiş hasta)','sot','IPTA 2019: düşük insidanslı bölgede salgında veya yüksek riskli bölgeye seyahat öncesinde; aşıdan sonra seroloji, gerekirse 4–8 hafta arayla ek doz.'); live.push(d); setStatus('MMR','eksik','Seçilmiş hasta'+(so.mea==='unk'?' (önce kızamık IgG)':'')); }
+      else setStatus('MMR','tamam', imm.MMR?immTxt('MMR'):v.mmr.length+' geçerli doz');
+      if(needVar||needMmr){
+        out.notes.push('Nakil sonrası canlı aşı: en erken tarih '+fmt(mn)+' (nakilden ≥1 yıl'+(so.rej?', rejeksiyondan ≥2 ay':'')+(so.dep==='atg'?', ATG’den ≥12 ay':so.dep==='rtx'?', rituksimabdan ≥12 ay (B hücre değerlendirmesi önerilir)':so.dep==='alem'?', alemtuzumabdan ≥24 ay':'')+'). Yalnız seronegatif hastaya; aşıdan sonra 4 hafta boyunca döküntü ve ateş (>38 °C) izlenir, 3–4. haftada en az bir telefon görüşmesi yapılır (IPTA 2019).');
+        if(so.vzv==='unk'||so.mea==='unk') out.notes.push('Canlı aşı kararından önce kızamık ve VZV IgG bakılmalıdır; seropozitif hastaya canlı aşı gerekmez.');
+      }
+      return;
+    }
+    // ---- NAKİL ADAYI
+    const missed=[]; let liveMin=maxD(today,bl);
+    if(today<A({m:12})){
+      const d0=cross(maxD(A({m:6}),liveMin));
+      const doM=!imm.MMR&&v.mmrAll.length===0, doV=!imm.VAR&&all.filter(x=>x.ag==='VAR').length===0;
+      if(d0<A({m:12})&&(doM||doV)){
+        if(liveBlocked(d0)) missed.push('6–11 ay erken KKK/suçiçeği dozu');
+        else {
+          if(doM){ push('MMR',d0,'KKK erken doz (6–11 ay, nakil adayı – seriye sayılmaz)','sot','Nakil 12 aydan önce olmazsa 12 aydan sonra 2 doz yinelenir (IPTA 2019; ERN 2026)'); live.push(d0); lastM=d0; }
+          if(doV){ push('VAR',d0,'Suçiçeği erken doz (6–11 ay, nakil adayı – seriye sayılmaz)','sot','Aynı gün ayrı enjeksiyon; 12 aydan sonra 2 doz yinelenir'); live.push(d0); lastV=d0; }
+        }
+      }
+    }
+    let pm=0, pv=0, g=0, stopM=imm.MMR, stopV=imm.VAR;
+    while((!stopM&&m.length<2)||(!stopV&&va.length<2)){
+      if(g++>8) break;
+      let nm=null, nv=null;
+      if(!stopM&&m.length<2) nm=cross(maxD(m.length===0?A({m:12}):add(m[m.length-1],{w:4}), lastM?add(lastM,{w:4}):null, liveMin));
+      if(!stopV&&va.length<2) nv=cross(maxD(va.length===0?A({m:12}):add(va[va.length-1],{w:4}), lastV?add(lastV,{w:4}):null, liveMin));
+      if(nm&&nv&&Math.abs(dd(nm,nv))<28){ const d=maxD(nm,nv); nm=d; nv=d; }
+      const doM2 = nm&&(!nv||nm<=nv), doV2 = nv&&(!nm||nv<=nm);
+      if(doM2){ if(liveBlocked(nm)){ missed.push('KKK '+(m.length+1)+'. doz'); stopM=true; } else { const n=m.length+1; push('MMR',nm,'KKK '+n+'. doz'+(n===2?' (nakil adayı: 1. dozdan ≥4 hafta)':''),n===1?'gbp':'sot',''); m.push(nm); live.push(nm); lastM=nm; pm++; } }
+      if(doV2){ if(liveBlocked(nv)){ missed.push('Suçiçeği '+(va.length+1)+'. doz'); stopV=true; } else { const n=va.length+1; push('VAR',nv,'Suçiçeği '+n+'. doz'+(n===2?' (nakil adayı: 2 doz, ≥4 hafta ara)':''),n===1?'gbp':'sot',''); va.push(nv); live.push(nv); lastV=nv; pv++; } }
+    }
+    if(missed.length) out.warn.push('Nakilden ≥4 hafta önceye yetişmeyen canlı aşılar: '+missed.join(', ')+'. Nakil sonrası canlı aşılar rutin olarak yapılmaz (ERN TransplantChild 2026).');
+    setStatus('MMR', imm.MMR?'tamam':(pm||missed.some(x=>/KKK/.test(x)))?'eksik':'tamam', imm.MMR?immTxt('MMR'):v.mmr.length+' geçerli doz'+(missed.some(x=>/KKK/.test(x))?'; nakle yetişmiyor':''));
+    setStatus('VAR', imm.VAR?'tamam':(pv||missed.some(x=>/Suçiçeği/.test(x)))?'eksik':'tamam', imm.VAR?immTxt('VAR'):v.va.length+' geçerli doz (nakil adayı: 2 doz)'+(missed.some(x=>/Suçiçeği/.test(x))?'; nakle yetişmiyor':''));
+  }
+
   // ================= Hep A =================
   function valHepA(list){
     const ser=[];
@@ -698,6 +815,8 @@ function computePlan(input){
     l.forEach((x,i)=>hist('BCG',x,i===0?'valid':'extra',i===0?'Tek doz – skar olmasa da tekrarlanmaz':'BCG tekrarlanmaz'));
     if(l.length){ setStatus('BCG','tamam','Tek doz'); return; }
     if(hs){ setStatus('BCG','kontrendike','Nakil sonrası BCG yapılmaz'); return; }
+    if(so&&so.post){ setStatus('BCG','kontrendike','Organ nakli sonrası BCG yapılmaz (ERN TransplantChild 2026)'); return; }
+    if(so&&so.T&&today<A({y:6})&&liveBlocked(today)){ setStatus('BCG','kontrendike','Nakilden ≥4 hafta önceye yetişmiyor; nakil sonrası BCG yapılmaz'); return; }
     if(today<A({m:3})){ const S=sched(today,{m:2},'BCG'); push('BCG',S.d,S.d<A({m:3})?'BCG':'BCG (önce PPD)','gbp',S.d<A({m:3})?'3. ay dolmadan PPD gerekmez. Ailede immün yetmezlik veya in utero biyolojik ajan maruziyeti varsa ertelenir':'3 ayı dolduran bebekte önce tüberkülin deri testi'); setStatus('BCG','eksik','Yapılmamış'); }
     else if(today<A({y:6})){ push('BCG',today,'BCG – önce PPD','gbp','3 ayı doldurduğu için önce tüberkülin deri testi; PPD, KKK ile aynı gün veya KKK’dan ≥4 hafta sonra'); setStatus('BCG','eksik','Yapılmamış'); }
     else setStatus('BCG','gerekmez','Aşısız çocuğa 6 yaşından sonra önerilmez');
@@ -706,9 +825,12 @@ function computePlan(input){
     const l=use('OPV'), s=[];
     l.forEach(x=>{ if(s.length&&!geG(x.date,add(s[s.length-1],{w:4}))){ hist('OPV',x,'invalid','Önceki dozdan 4 hafta dolmadan'); return; } s.push(x.date); hist('OPV',x,'valid',s.length+'. doz'); });
     if(hs){ setStatus('OPV','kontrendike','İmmün yetmezlikli hastaya OPA yapılmaz; polio İPA ile'); return; }
+    if(so&&so.post){ setStatus('OPV','kontrendike','Organ nakli sonrası OPA yapılmaz; polio İPA ile (ERN TransplantChild 2026)'); return; }
     if(O.house){ setStatus('OPV','kontrendike','Evde immün yetmezlikli birey var: OPA yerine İPA'); out.notes.push('Evde immün yetmezlikli birey olduğu için OPA planlanmadı; polio koruması İPA ile sağlanır.'); return; }
     let planned=0;
-    while(s.length<2){ const n=s.length; const S=sched(n===0?A({m:6}):add(s[n-1],{w:4}),n===0?{m:6}:{m:18},'OPV'); push('OPV',S.d,'OPA '+(n+1)+'. doz','gbp',S.note); s.push(S.d); planned++; }
+    let opvMiss=false;
+    while(s.length<2){ const n=s.length; const S=sched(n===0?A({m:6}):add(s[n-1],{w:4}),n===0?{m:6}:{m:18},'OPV'); if(liveBlocked(S.d)){ opvMiss=true; break; } push('OPV',S.d,'OPA '+(n+1)+'. doz','gbp',S.note); s.push(S.d); planned++; }
+    if(opvMiss){ out.notes.push('OPA: kalan doz(lar) nakilden ≥4 hafta önceye yetişmiyor; nakil sonrası OPA yapılmaz, polio koruması İPA ile sürdürülür.'); setStatus('OPV','kontrendike','Nakle yetişmiyor; İPA ile'); return; }
     if(planned&&today>=A({y:5})) out.notes.push('OPA: büyük çocukta yakalama uygulaması ve üst yaş sınırı için güncel GBP genelgesine / il sağlık müdürlüğüne danışın.');
     setStatus('OPV', planned?'eksik':'tamam', (s.length-planned)+' doz');
   }
@@ -720,6 +842,7 @@ function computePlan(input){
       if(s.length&&!geG(x.date,add(s[s.length-1].date,{w:4}))){ hist('ROTA',x,'invalid','4 hafta dolmadan'); return; }
       s.push(x); hist('ROTA',x,'valid',(s.length)+'. doz'+(s.length===1&&x.date>A({w:14,d:6})?' (15 haftadan sonra başlanmış; seri tamamlanabilir)':'')); });
     if(hs){ setStatus('ROTA','kontrendike','İmmün yetmezlik'); return; }
+    if(so&&so.post){ setStatus('ROTA','kontrendike','Organ nakli sonrası yapılmaz'); return; }
     const need = s.length? (s.every(x=>x.sub==='rv1')?2:3) : (O.rota==='rv5'?3:2);
     if(s.length>=need){ setStatus('ROTA','tamam','Seri tamam'); return; }
     if(s.length===0&&today>A({w:14,d:6})){ setStatus('ROTA','gerekmez','15 hafta 0 gün ve sonrasında seriye başlanmaz'); return; }
@@ -727,36 +850,37 @@ function computePlan(input){
     while(ds.length<need){ const n=ds.length; const S=sched(n===0?A({w:6}):add(ds[n-1],{w:4}),[{m:2},{m:4},{m:6}][n],'ROTA');
       if(n===0&&S.d>A({w:14,d:6})){ out.notes.push('Rotavirüs: ilk doz 14 hafta 6 günü geçeceği için başlanamaz.'); break; }
       if(S.d>A({m:8})){ out.notes.push('Rotavirüs: kalan doz(lar) 8 ay 0 gün sınırını aşacağı için yapılamaz.'); break; }
-      push('ROTA',S.d,'Rotavirüs '+(n+1)+'. doz'+(n===0?' (en geç 14 hafta 6 gün)':' (en geç 8 ay 0 gün)'),'aap','SCID ve invajinasyon öyküsünde kontrendike'); ds.push(S.d); planned++; }
+      if(liveBlocked(S.d)){ out.notes.push('Rotavirüs: kalan doz(lar) nakilden ≥4 hafta önceye yetişmiyor; nakil sonrası yapılmaz.'); break; }
+      push('ROTA',S.d,'Rotavirüs '+(n+1)+'. doz'+(n===0?' (en geç 14 hafta 6 gün)':' (en geç 8 ay 0 gün)'),so?'sot':'aap','SCID ve invajinasyon öyküsünde kontrendike'+(so?'; nakil adayında nakil öncesi önerilir (Kao ve Michaels 2023)':'')); ds.push(S.d); planned++; }
     setStatus('ROTA', planned?'eksik':'gerekmez', s.length+' geçerli doz');
   }
   function doFlu(){
-    const want=O.aap||asp||!!hs; const l=use('FLU').filter(x=>geG(x.date,A({m:6})));
+    const want=O.aap||asp||!!hs||!!so; const l=use('FLU').filter(x=>geG(x.date,A({m:6})));
     l.forEach(x=>hist('FLU',x,'valid','Geçerli doz'));
     if(!want) return;
     const start=hs?add(hs.T,{m:6}):null; const ref=maxD(today,A({m:6}),start);
     const seasonStart=add(today,{d:-180}); const season=l.filter(x=>x.date>=seasonStart).length, prior=l.length-season;
     const need=(ref<A({y:9})&&prior<2)?2:1; let rem=need-season, last=season?l[l.length-1].date:null;
-    const src=hs?'hsct':(asp?'risk':'aap'); let planned=0;
+    const src=hs?'hsct':so?'sot':(asp?'risk':'aap'); let planned=0;
     for(let i=0;i<rem;i++){ const S=sched(last?add(last,{w:4}):ref,null,'FLU',{min:start}); push('FLU',S.d,'İnfluenza (inaktif) – bu sezon '+(season+i+1)+'. doz',src,i===0?'Her yıl sonbaharda yinelenir; <9 yaşta ilk kez aşılanıyorsa 4 hafta arayla 2 doz':''); last=S.d; planned++; }
     setStatus('FLU', planned?'eksik':'tamam', planned?'Bu sezon '+need+' doz':'Bu sezon tamam');
   }
   function doHPV(){
-    const want=O.aap||!!hs; const l=use('HPV'); const s=[];
+    const want=O.aap||!!hs||!!so; const l=use('HPV'); const s=[];
     l.forEach(x=>{ if(!geG(x.date,A({y:9}))){ hist('HPV',x,'invalid','9 yaşından önce'); return; } if(s.length===1&&!geG(x.date,add(s[0],{w:4}))){ hist('HPV',x,'invalid','1. dozdan 4 hafta dolmadan'); return; } s.push(x.date); hist('HPV',x,'valid',s.length+'. doz'); });
     if(!want) return;
     const start=hs?add(hs.T,{m:6}):null;
     if(hs&&today<A({y:9})&&s.length===0){ /* yaş gelince */ }
-    const done=()=>{ if(!s.length) return false; const two=!hs&&s[0]<A({y:15}); if(two&&s.length>=2&&geG(s[1],add(s[0],{m:5}))) return true; return s.length>=3; };
+    const done=()=>{ if(!s.length) return false; const two=!hs&&!so&&s[0]<A({y:15}); if(two&&s.length>=2&&geG(s[1],add(s[0],{m:5}))) return true; return s.length>=3; };
     let planned=0, g=0;
     while(!done()&&g++<4){
       const n=s.length; let e,r=null,lab='HPV '+(n+1)+'. doz';
       if(n===0){ e=maxD(A({y:9}),start); r=hs?null:{y:11}; }
-      else { const two=!hs&&s[0]<A({y:15});
+      else { const two=!hs&&!so&&s[0]<A({y:15});
         if(two&&n===1){ e=add(s[0],{m:6}); lab+=' (min. 5 ay; 2 dozluk şema tamamlanır)'; }
         else if(n===1){ e=add(s[0],{m:1}); lab+=' (3 dozluk şema)'; }
         else { e=maxD(add(s[1],{w:12}),add(s[0],{m:6})); lab+=' (2. dozdan ≥12 hafta, 1. dozdan ≥5 ay)'; } }
-      const S=sched(e,r,'HPV',{min:start}); push('HPV',S.d,lab,hs?'hsct':'aap',n===0?'Başlangıç yaşı şemayı belirler: 9–14 yaş 2 doz; ≥15 yaş veya immün yetmezlik 3 doz':''); s.push(S.d); planned++;
+      const S=sched(e,r,'HPV',{min:start}); push('HPV',S.d,lab,hs?'hsct':so?'sot':'aap',n===0?'Başlangıç yaşı şemayı belirler: 9–14 yaş 2 doz; ≥15 yaş veya immün yetmezlik 3 doz':''); s.push(S.d); planned++;
     }
     setStatus('HPV', planned?'eksik':'tamam', 'Program dışı');
   }
@@ -838,7 +962,12 @@ function computePlan(input){
     planHSCT(); doBCG(); doOPV(); doRota(); doFlu(); doHPV(); doMenACWY(); doMenB();
     out.notes.push('Nakil sonrası BCG, OPA, rotavirüs ve canlı influenza aşısı yapılmaz. Ev halkı OPA dışındaki tüm aşıları olabilir; suçiçeği aşısı sonrası döküntü gelişirse temas kısıtlanır.');
   } else {
-    planHepB(valHepB(use('HEPB')),null,'gbp');
+    const hbSer=valHepB(use('HEPB')); planHepB(hbSer,null,'gbp');
+    if(so){
+      if(so.hbs!=null&&so.hbs<10&&hbSer.length>=3){ const S=sched(today,null,'HEPB'); push('HEPB',S.d,'Hep B ek doz (anti-HBs '+so.hbs+' mIU/mL <10)','sot','AST 2019: tek doz sonrası anti-HBs yeniden bakılır; hâlâ <10 ise seri tamamlanır (yüksek dozlu formülasyon erişkin ürün bilgisine göre). '+S.note); setStatus('HEPB','eksik','Anti-HBs '+so.hbs+' mIU/mL: yeniden aşılama'); }
+      else if(so.hbs!=null&&so.hbs>=10) setStatus('HEPB',out.plan.some(p=>p.ag==='HEPB')?'eksik':'tamam','Anti-HBs '+so.hbs+' mIU/mL (≥10)');
+      else if(so.hbs!=null&&so.hbs<10) out.notes.push('Anti-HBs '+so.hbs+' mIU/mL: Hep B serisi tamamlandıktan sonra anti-HBs yeniden bakılır; <10 ise yeniden aşılama (AST 2019).');
+    }
     const dv=valDTaP(use('DTAP')); planDTaP(dv);
     planIPV(valIPV(use('IPV')));
     planHib(valHib(use('HIB')));
@@ -849,8 +978,8 @@ function computePlan(input){
     else planPCVHealthy(valPCV(pcvList,false));
     doOPV(); doBCG();
     planLive(valLive());
-    planHepA(valHepA(use('HEPA')),null,'gbp');
-    if(O.aap) doRota(); else use('ROTA').forEach(x=>hist('ROTA',x,'valid','Program dışı'));
+    planHepA(valHepA(use('HEPA')),so?today:null,so?'sot':'gbp');
+    if(O.aap||so) doRota(); else use('ROTA').forEach(x=>hist('ROTA',x,'valid','Program dışı'));
     doFlu(); doHPV(); doMenACWY(); doMenB();
   }
 
@@ -861,6 +990,23 @@ function computePlan(input){
   if(comp) out.notes.push('Kompleman inhibitörü (ekulizumab/ravulizumab) alanlarda aşıya rağmen invaziv meningokok riski sürer; antibiyotik profilaksisi hekimce değerlendirilmelidir.');
   if(coch) out.notes.push('Kokleer implant: pnömokok aşıları implanttan ≥2 hafta önce tamamlanmalıdır; PPSV23 tek doz yeterlidir (tekrar önerilmez).');
   if(pneumoRisk&&!hs) out.notes.push(O.pcv20?'Risk grubu pnömokok: PCV20 yolu seçildi; PCV20 alan çocukta PPSV23 gerekmez (CDC).':'Risk grubu pnömokok: PCV13/15 + PPSV23 yolu seçildi. KPA ile PPSV23 aynı gün yapılmaz.');
+  if(so){
+    const org=ORGAN[so.organ].toLocaleLowerCase('tr-TR');
+    if(so.pre){
+      out.notes.push('Solid organ ('+org+') nakli adayı: yaşa uygun tüm aşılar, organ yetmezliği ağırlaşmadan mümkün olan en erken dönemde ve hızlandırılmış şemayla (minimum yaş/aralık) tamamlanır; inaktif aşılar nakilden ≥2 hafta, canlı aşılar ≥4 hafta önce yapılmalıdır (ERN TransplantChild 2026, 1-B).');
+      out.notes.push('KKK ve suçiçeği nakil adayında 6 aylıktan itibaren yapılabilir; 12 aydan önceki dozlar seriye sayılmaz, nakil olmadıysa 12 aydan sonra ≥4 hafta arayla 2 doz yapılır. Suçiçeği için de 2 doz hedeflenir (IPTA 2019; AST 2019).');
+      if(!so.T) out.notes.push('Beklenen nakil tarihi girilmedi: organ bulunduğunda son inaktif aşıdan ≥2 hafta, son canlı aşıdan ≥4 hafta geçmiş olması hedeflenir. Suçiçeği aşısından sonraki 4 hafta içinde organ bulunursa asiklovir verilebilir (Kao ve Michaels 2023).');
+      out.notes.push('Nakil öncesi seroloji: kızamık ve VZV IgG, anti-HBs (hedef ≥10 mIU/mL), Hep A IgG; Hep A aşısından sonra serokonversiyon kontrol edilir (AST 2019).');
+    } else {
+      out.notes.push('Solid organ ('+org+') nakli sonrası: nakil öncesi dozlar geçerlidir. İnaktif aşılar en az 3 ay sonra (genellikle 3–6 ay), stabil ve düşük düzey idame immünsüpresyonunda başlatılır; influenza nakilden 1 ay sonra yapılabilir (ERN TransplantChild 2026, 2-C/2-B; AST 2019). BCG, OPA, rotavirüs ve canlı influenza aşısı yapılmaz.');
+      if(so.dep==='rtx') out.notes.push('Rituksimab sonrası inaktif aşılar son dozdan ≥6 ay sonra yapılır (CDC/ACIP, değişmiş immün yeterlilik).');
+      out.notes.push('Seyahat: nakil sonrası ilk yıl yüksek riskli bölgelere seyahatten kaçınılır; endemik bölgeye seyahatten ≥8 hafta önce nakil ekibine danışılır (ERN TransplantChild 2026, 2-B).');
+    }
+    if(so.hbs==null) out.notes.push('Anti-HBs bakılmalıdır: hedef ≥10 mIU/mL; <10 ise yüksek dozla tam seri veya tek doz sonrası anti-HBs kontrolü (AST 2019).');
+    out.notes.push('Organ nakli: risk grubu pnömokok şeması (CDC immünsüpresif durumlar; PPSV23 kullanılırsa 5 yıl sonra 2. doz), Hep A (tüm nakil adayı/alıcıları, AST 2019), yıllık inaktif influenza ve 3 dozluk HPV (≥9 yaş) planlandı.');
+    out.notes.push('Ev halkı: yaşa uygun tüm aşılar (KKK ve suçiçeği dahil) ve her yıl influenza; suçiçeği aşısından sonra döküntü gelişirse döküntü geçene kadar hastayla temas kısıtlanır; rotavirüs aşılı bebekte en az 4 hafta sıkı el hijyeni; ev halkına OPA yapılmaz, polio için İPA kullanılır (ERN TransplantChild 2026, 2-C).');
+    out.notes.push('Kompleman inhibitörü (ör. ekulizumab) planlanıyorsa "Kompleman" katmanını da açın: meningokok aşıları ilaçtan ≥2 hafta önce tamamlanmalıdır.');
+  }
   if(asp&&!O.pcv20) out.notes.push('Asplenide MenACWY-D (Menactra) kullanılacaksa KPA serisinden 4 hafta sonra yapılmalıdır; MenACWY-CRM ve -TT için bu kısıt yoktur.');
 
   out.plan.sort((x,y)=>x.date-y.date||AG_ORDER.indexOf(x.ag)-AG_ORDER.indexOf(y.ag));
@@ -915,6 +1061,7 @@ function readInput(){
       complement:$('comp-on').checked,
       cochlear:{on:$('coch-on').checked, mode:r('coch-mode'), date:$('coch-date').value},
       hsct:{on:$('hsct-on').checked, date:$('hsct-date').value, cgvhd:$('hsct-cg').checked, ongoingIS:$('hsct-is').checked, isEnd:$('hsct-isend').value, lastIVIG:$('hsct-ivig').value},
+      sot:{on:$('sot-on').checked, mode:r('sot-mode'), organ:$('sot-organ').value, date:$('sot-date').value, antiHBs:$('sot-hbs').value, measles:$('sot-mea').value, vzv:$('sot-vzv').value, rejection:$('sot-rej').value, depletion:$('sot-dep').value, depletionDate:$('sot-depdate').value, liveCriteria:$('sot-live').checked},
       blood:{on:$('blood-on').checked, type:$('blood-type').value, date:$('blood-date').value}
     },
     opts:{aap:$('opt-aap').checked, pcv20:$('opt-pcv20').checked, house:$('opt-house').checked, rota:$('opt-rota').value}
@@ -928,9 +1075,16 @@ function writeInput(o){
   $('comp-on').checked=!!R.complement;
   $('coch-on').checked=!!(R.cochlear&&R.cochlear.on); setR('coch-mode',(R.cochlear&&R.cochlear.mode)||'current'); $('coch-date').value=(R.cochlear&&R.cochlear.date)||'';
   const H=R.hsct||{}; $('hsct-on').checked=!!H.on; $('hsct-date').value=H.date||''; $('hsct-cg').checked=!!H.cgvhd; $('hsct-is').checked=!!H.ongoingIS; $('hsct-isend').value=H.isEnd||''; $('hsct-ivig').value=H.lastIVIG||'';
+  const So=R.sot||{}; $('sot-on').checked=!!So.on; setR('sot-mode',So.mode==='post'?'post':'pre'); $('sot-organ').value=ORGAN[So.organ]?So.organ:'liver'; $('sot-date').value=So.date||''; $('sot-hbs').value=(So.antiHBs!=null?So.antiHBs:''); $('sot-mea').value=So.measles||'unk'; $('sot-vzv').value=So.vzv||'unk'; $('sot-rej').value=So.rejection||''; $('sot-dep').value=So.depletion||''; $('sot-depdate').value=So.depletionDate||''; $('sot-live').checked=!!So.liveCriteria; syncSot();
   const B=R.blood||{}; $('blood-on').checked=!!B.on; if(B.type) $('blood-type').value=B.type; $('blood-date').value=B.date||'';
   const O=o.opts||{}; $('opt-aap').checked=!!O.aap; $('opt-pcv20').checked=!!O.pcv20; $('opt-house').checked=!!O.house; $('opt-rota').value=O.rota||'rv1';
-  ['asp','comp','coch','hsct','blood'].forEach(k=>{ $('L-'+k).open=$(k+'-on').checked; });
+  ['asp','comp','coch','hsct','sot','blood'].forEach(k=>{ $('L-'+k).open=$(k+'-on').checked; });
+}
+function syncSot(){
+  const post=document.querySelector('input[name="sot-mode"]:checked').value==='post';
+  $('L-sot').classList.toggle('post',post);
+  $('sot-date-l').textContent=post?'Nakil tarihi':'Beklenen nakil tarihi (biliniyorsa)';
+  $('sot-hint').textContent=post?'Nakil öncesi dozlar sayılır. İnaktif aşılar nakilden ≥3 ay sonra (influenza ≥1 ay), rituksimabdan ≥6 ay sonra planlanır. BCG, OPA, rotavirüs yapılmaz; KKK/suçiçeği yalnız ölçütler işaretlenirse (karaciğer/böbrek) planlanır.':'Dozlar hızlandırılmış şemayla planlanır. Tarih girilirse inaktif aşılar nakilden ≥2 hafta, canlı aşılar ≥4 hafta önce bitecek şekilde ayarlanır; yetişmeyen inaktif dozlar nakil sonrası 3. aya alınır. KKK/suçiçeği 6 aylıktan itibaren.';
 }
 function renderDoses(){
   const ul=$('doseList'); const list=state.doses.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
@@ -959,22 +1113,25 @@ function fillRoutine(){
   renderDoses(); run();
 }
 
-const SRC_TXT={gbp:'Ulusal takvim (GBP)',risk:'Özel durum katmanı',aap:'Program dışı (AAP/ACIP)',hsct:'Kök hücre nakli katmanı'};
+const SRC_TXT={gbp:'Ulusal takvim (GBP)',risk:'Özel durum katmanı',aap:'Program dışı (AAP/ACIP)',hsct:'Kök hücre nakli katmanı',sot:'Organ nakli katmanı'};
 const ST_TXT={valid:'Geçerli',invalid:'Geçersiz – tekrar',extra:'Sayılmadı (ek doz)',ignored:'Nakil öncesi'};
 const STS_TXT={tamam:'Tamam',eksik:'Eksik – planlandı',gerekmez:'Gerekmez',kontrendike:'Kontrendike'};
-let lastResult=null;
+let lastResult=null, lastKey='';
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function run(){
-  const inp=readInput(); const res=computePlan(inp); lastResult={inp,res};
+  const inp=readInput(); lastKey=JSON.stringify(inp); const res=computePlan(inp); lastResult={inp,res};
   const o=$('out');
-  if(res.error){ o.innerHTML= !inp.birth ? '<div class="empty-plan"><h2>Başlamak için doğum tarihini girin</h2><p>Değerlendirme tarihi bugündür. Ardından yapılmış dozları ekleyin; aşısız çocukta listeyi boş bırakın. Plan her değişiklikte yeniden hesaplanır.</p></div>' : '<div class="err"><h2>Tarihleri kontrol edin</h2><p>'+esc(res.error)+'</p></div>'; return; }
+  if(res.error){ o.innerHTML= !inp.birth ? '<div class="empty-plan"><h2>Başlamak için doğum tarihini girin</h2><p>Değerlendirme tarihi bugündür. Ardından yapılmış dozları ekleyin; aşısız çocukta listeyi boş bırakın. Plan her değişiklikte yeniden hesaplanır.</p><div class="actions"><button type="button" class="ghost" id="bLoadBtn">Kayıtlı hasta dosyasını aç (.json)</button><input type="file" id="bLoad" accept="application/json,.json" hidden></div></div>' : '<div class="err"><h2>Tarihleri kontrol edin</h2><p>'+esc(res.error)+'</p></div>';
+    if($('bLoadBtn')){ $('bLoadBtn').onclick=()=>$('bLoad').click(); $('bLoad').onchange=loadJSON; }
+    return; }
   const b=pd(inp.birth), t=pd(inp.today);
   const tags=[]; const R=inp.risk;
   if(R.asplenia.on) tags.push(R.asplenia.mode==='planned'?'Planlanan splenektomi':'Aspleni');
   if(R.complement) tags.push('Kompleman eksikliği/inhibitörü');
   if(R.cochlear.on) tags.push(R.cochlear.mode==='planned'?'Planlanan kokleer implant':'Kokleer implant');
   if(R.hsct.on) tags.push('Kök hücre nakli');
+  if(R.sot.on) tags.push((R.sot.mode==='post'?'Organ nakli sonrası':'Organ nakli adayı')+' – '+ORGAN[R.sot.organ]);
   if(R.blood.on) tags.push('Kan ürünü/IG');
   if(inp.opts.aap) tags.push('AAP/ACIP ek önerileri açık');
   if(inp.opts.house) tags.push('Evde immün yetmezlikli birey');
@@ -1021,7 +1178,12 @@ function run(){
     '<li>AAP. Red Book 2024–2027 ve Recommended Childhood and Adolescent Immunization Schedule: United States, 2026.</li>'+
     '<li>Rubin LG ve ark. 2013 IDSA clinical practice guideline for vaccination of the immunocompromised host. Clin Infect Dis 2014;58:e44–100.</li>'+
     '<li>WHO. Human papillomavirus vaccines: WHO position paper, December 2022.</li>'+
-    '<li>4CMenB (Bexsero) ve MenACWY ürünleri için AB ürün bilgileri (SmPC).</li></ul><p class="printver">Bu plan Aşı Yakalama Planlayıcı sürüm '+APP_VERSION+' ile oluşturuldu; kural güncellemesi '+RULES_DATE+'. Dayanak: '+RULES_BASIS+'.</p></section>';
+    '<li>4CMenB (Bexsero) ve MenACWY ürünleri için AB ürün bilgileri (SmPC).</li>'+
+    '<li>Casotti V ve ark.; ERN TransplantChild Working Group. Vaccination in pediatric transplantation—General recommendations. A position paper by the European Reference Network TransplantChild. J Pediatr Gastroenterol Nutr 2026;83(4):624–636. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13646023" target="_blank" rel="noopener noreferrer">PMC13646023</a></li>'+
+    '<li>Danziger-Isakov L, Kumar D; AST Infectious Diseases Community of Practice. Vaccination of solid organ transplant candidates and recipients. Clin Transplant 2019;33(9):e13563. <a href="https://doi.org/10.1111/ctr.13563" target="_blank" rel="noopener noreferrer">doi:10.1111/ctr.13563</a></li>'+
+    '<li>Suresh S ve ark. Live vaccines after pediatric solid organ transplant: Proceedings of a consensus meeting, 2018. Pediatr Transplant 2019;23(7):e13571. PMID 31497926. <a href="https://doi.org/10.1111/petr.13571" target="_blank" rel="noopener noreferrer">doi:10.1111/petr.13571</a></li>'+
+    '<li>Kao CM, Michaels MG. Approach to vaccinating the pediatric solid organ transplant candidate and recipient. Front Pediatr 2023;11:1271065. PMID 38027303. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10663229/" target="_blank" rel="noopener noreferrer">PMC10663229</a></li>'+
+    '<li>CDC. Child and Adolescent Immunization Schedule Notes (pnömokok: solid organ nakli immünsüpresif durumlar grubunda). <a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/child-adolescent-notes.html" target="_blank" rel="noopener noreferrer">cdc.gov</a></li></ul><p class="printver">Bu plan Aşı Yakalama Planlayıcı sürüm '+APP_VERSION+' ile oluşturuldu; kural güncellemesi '+RULES_DATE+'. Dayanak: '+RULES_BASIS+'.</p></section>';
   o.innerHTML=h;
   $('bPrint').onclick=()=>window.print();
   $('bCsv').onclick=downloadCSV;
@@ -1041,6 +1203,7 @@ function downloadCSV(){
 function saveJSON(){ download('asi_hasta_'+fileStem()+'.json',JSON.stringify(readInput(),null,2),'application/json'); }
 function loadJSON(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ writeInput(JSON.parse(r.result)); renderDoses(); run(); }catch(err){ alert('Dosya okunamadı: geçerli bir hasta dosyası (.json) seçin.'); } }; r.readAsText(f); }
 
+function runIfChanged(){ if(JSON.stringify(readInput())===lastKey) return; run(); }
 function bind(){
   $('addDose').onclick=()=>{ const p=$('prod').value, d=$('pdate').value; if(!d){ $('pdate').focus(); return; } state.doses.push({id:uid++,product:p,date:d}); renderDoses(); run(); };
   $('doseList').onclick=e=>{ const id=e.target.getAttribute('data-del'); if(!id) return; state.doses=state.doses.filter(d=>String(d.id)!==id); renderDoses(); run(); };
@@ -1048,9 +1211,13 @@ function bind(){
   $('clearDoses').onclick=()=>{ state.doses=[]; renderDoses(); run(); };
   document.querySelector('.form').addEventListener('change',e=>{
     const t=e.target; if(t.id&&/-on$/.test(t.id)){ const k=t.id.replace('-on',''); $('L-'+k).open=t.checked; }
+    if(t.name==='sot-mode') syncSot();
     if(t.id==='birth') renderDoses();
-    if(t.id!=='prod'&&t.id!=='pdate') run();
+    if(t.id!=='prod'&&t.id!=='pdate') runIfChanged();
   });
+  // Yazarken planı güncelle; alandan çıkıldığında (blur → change) değişiklik yoksa yeniden çizme, böylece ilk dokunuş kaybolmaz.
+  let tmr=null;
+  document.querySelector('.form').addEventListener('input',e=>{ const t=e.target; if(t.id==='prod'||t.id==='pdate'||t.id==='pname') return; clearTimeout(tmr); tmr=setTimeout(runIfChanged,250); });
   document.querySelectorAll('details.layer summary input').forEach(cb=>cb.addEventListener('click',e=>e.stopPropagation()));
 }
 // ---------- PWA: sürüm, yükleme, güncelleme ----------
@@ -1078,6 +1245,7 @@ function bind(){
   }
 })();
 initSelects();
+syncSot();
 $('today').value=todayISO();
 bind(); renderDoses(); run();
 </script>
